@@ -1,0 +1,67 @@
+---
+import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import BaseLayout from './BaseLayout.astro'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+---
+
+<BaseLayout title={title} description={description}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader />
+
+  <main id="main">
+    <div class="hero-shell">
+      <div class="news-hero container">
+        <slot name="hero" />
+      </div>
+    </div>
+
+    <div class="news-body container">
+      <slot />
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .news-hero {
+    position: relative;
+    padding-block: clamp(8rem, 15vw, 11rem) clamp(3rem, 8vw, 5rem);
+    color: #c0cbd0;
+  }
+
+  .news-hero :global(h1) {
+    max-width: 22ch;
+    margin-bottom: 1.25rem;
+    color: #f2f7f7;
+    font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+    font-weight: 650;
+    letter-spacing: -.055em;
+    line-height: 1.02;
+  }
+
+  .news-hero :global(p) {
+    max-width: 60ch;
+    line-height: 1.65;
+  }
+
+  .news-hero :global(a) { color: #69d3c6; }
+
+  .news-hero :global(.news-meta) {
+    margin-bottom: 1.25rem;
+    color: #8fa2a8;
+    font: 650 .78rem/1.4 var(--mono);
+    letter-spacing: .02em;
+  }
+
+  .news-body {
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+</style>
