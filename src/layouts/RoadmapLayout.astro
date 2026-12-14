@@ -1,5 +1,6 @@
 ---
-import { getCollection, render } from 'astro:content'
+import { render } from 'astro:content'
+import { getRoadmapGroups } from '../data/roadmap'
 import SiteFooter from '../components/SiteFooter.astro'
 import SiteHeader from '../components/SiteHeader.astro'
 import BaseLayout from './BaseLayout.astro'
@@ -12,38 +13,18 @@ interface Props {
 }
 
 const { title, description } = Astro.props.frontmatter
-const statuses = [
-  { id: 'in-progress', label: 'In progress' },
-  { id: 'planned', label: 'Planned' },
-  { id: 'shipped', label: 'Shipped' },
-] as const
-
-const entries = await getCollection('roadmap')
-const versionOrder = new Intl.Collator('en', { numeric: true })
-
-const groups = await Promise.all(statuses.map(async (status) => {
-  const isShipped = status.id === 'shipped'
-  const groupEntries = entries.filter((entry) => entry.data.status === status.id)
-
-  groupEntries.sort((a, b) => {
-    if (isShipped) {
-      const byVersion = versionOrder.compare(b.data.version ?? '', a.data.version ?? '')
-      if (byVersion) return byVersion
-    }
-
-    return a.data.order - b.data.order || a.id.localeCompare(b.id, 'en')
-  })
-
-  const items = await Promise.all(groupEntries.map(async (entry) => {
+const groups = await Promise.all((await getRoadmapGroups()).map(async ({ id, label, entries }) => {
+  const items = await Promise.all(entries.map(async (entry) => {
     const { Content } = await render(entry)
-    return { title: entry.data.title, version: isShipped ? entry.data.version : undefined, Content }
+    return { anchor: entry.id, title: entry.data.title, version: id === 'shipped' ? entry.data.version : undefined, Content }
   }))
 
-  return { ...status, items }
+  return { id, label, items }
 }))
 ---
 
 <BaseLayout title={title} description={description}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={title} href="/roadmap/rss.xml" />
   <a class="skip-link" href="#main">Skip to content</a>
   <SiteHeader />
 
@@ -60,8 +41,8 @@ const groups = await Promise.all(statuses.map(async (status) => {
         <section class="roadmap-group" aria-labelledby={id}>
           <h2 id={id}>{label}</h2>
           <div class="roadmap-items">
-            {items.map(({ title, version, Content }) => (
-              <article class="roadmap-item">
+            {items.map(({ anchor, title, version, Content }) => (
+              <article id={anchor} class="roadmap-item">
                 <div class="roadmap-item-heading">
                   <h3>{title}</h3>
                   {version && (
@@ -124,6 +105,7 @@ const groups = await Promise.all(statuses.map(async (status) => {
   }
 
   .roadmap-item {
+    scroll-margin-top: 6rem;
     min-width: 0;
     padding: clamp(1.25rem, 4vw, 2rem);
     border: 1px solid var(--line);
