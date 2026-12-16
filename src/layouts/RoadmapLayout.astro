@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content'
 import { getRoadmapGroups } from '../data/roadmap'
+import FeedLink from '../components/FeedLink.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import SiteHeader from '../components/SiteHeader.astro'
 import BaseLayout from './BaseLayout.astro'
@@ -33,6 +34,7 @@ const groups = await Promise.all((await getRoadmapGroups()).map(async ({ id, lab
       <div class="roadmap-hero container">
         <h1>{title}</h1>
         <div class="roadmap-copy"><slot /></div>
+        <FeedLink href="/roadmap/rss.xml" />
       </div>
     </div>
 

@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  href: string
+}
+
+const { href } = Astro.props
+---
+
+<a class="feed-link" href={href}><Icon name="rss" size={16} /> Follow with RSS</a>
+
+<style>
+  .feed-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin-top: 1.5rem;
+    color: #69d3c6;
+    font-size: .88rem;
+    font-weight: 650;
+  }
+
+  .feed-link:hover { text-decoration: underline; }
+</style>
