@@ -119,7 +119,7 @@ export const featureGroups: FeatureGroup[] = [
       { title: 'One-command setup', body: 'Download the Compose file and run docker compose up -d. Credentials are generated on first start.' },
       { title: 'Postgres is the only dependency', body: 'No Redis, message broker or Elasticsearch to operate.' },
       { title: 'Coolify ready', body: 'A production Compose stack and a documented Coolify deployment, including domains and persistent storage.' },
-      { title: 'Open source, MIT licensed', body: 'Inspect every line, run it on hardware you control and shape it around your bench.' },
+      { title: 'Open source, AGPL licensed', body: 'Inspect every line, run it on hardware you control and shape it around your bench. Improvements to PrintBench stay open for everyone.' },
     ],
   },
 ]
