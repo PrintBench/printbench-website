@@ -5,7 +5,7 @@ description: What PrintBench, PrintBench Pocket and this website do with your da
 updated: 2026-12-18
 ---
 
-PrintBench is self-hosted software. You run it on your own server, and your models, files, prints, filament records and accounts are stored there. We, Owl Media, do not run your instance, can’t see what’s on it and receive no data from it.
+PrintBench is self-hosted software. You run it on your own server, and your models, files, prints, filament records and accounts are stored there. We, PrintBench, do not run your instance, can’t see what’s on it and receive no data from it.
 
 This policy covers:
 
@@ -93,4 +93,4 @@ If PrintBench, Pocket or this website change how they handle data, we’ll updat
 
 ## Contact
 
-For questions about this policy, email [support@owl-media.co.uk](mailto:support@owl-media.co.uk). To report a security issue, follow the [security policy](https://github.com/PrintBench/printbench/blob/main/SECURITY.md).
+For questions about this policy, email [support@printbench.app](mailto:support@printbench.app). To report a security issue, follow the [security policy](https://github.com/PrintBench/printbench/blob/main/SECURITY.md).
