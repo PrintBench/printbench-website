@@ -278,6 +278,14 @@
   .install-copy li { display: flex; align-items: center; gap: .55rem; }
   .install-copy li svg { color: var(--accent); }
   .button-dark { margin-top: 2rem; background: var(--navy); color: #edf4f4; }
+  .pocket-download { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .pocket-download p { color: var(--muted); font-size: .8rem; line-height: 1.6; }
+  .pocket-download strong { display: block; color: var(--ink); font-size: .88rem; }
+  .pocket-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+  .app-store-badge { display: inline-flex; padding: 0; transition: transform .2s ease; }
+  .app-store-badge:hover { transform: translateY(-1px); }
+  .app-store-badge img { display: block; width: auto; height: 48px; }
+  .apk-link { color: var(--accent-dark); }
   .terminal { overflow: hidden; border: 1px solid #293842; border-radius: 15px; background: #101820; box-shadow: 0 32px 65px rgba(13, 35, 39, .22); color: #bcc9cc; }
   .terminal-bar { display: flex; height: 44px; align-items: center; gap: 6px; padding: 0 1rem; border-bottom: 1px solid rgba(255,255,255,.075); background: #141e26; }
   .terminal-bar > span { width: 7px; height: 7px; border-radius: 50%; background: #485861; }

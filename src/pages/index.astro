@@ -12,6 +12,9 @@ const githubApi = `https://api.github.com/repos${new URL(github).pathname}`
 const docs = 'https://docs.printbench.app'
 const demo = 'https://demo.printbench.app'
 const composeDownload = `${github}/releases/latest/download/compose.yaml`
+const appStore = 'https://apps.apple.com/us/app/printbench-pocket/id6848558150'
+// Pocket's iOS and Android releases share one repo, so link the Android tag directly. Bump on each APK release.
+const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/download/android-v1.0.0/PrintBench-Pocket.apk'
 ---
 
 <BaseLayout>
@@ -270,6 +273,15 @@ const composeDownload = `${github}/releases/latest/download/compose.yaml`
               <li><Icon name="check" size={15} /> Documented Coolify deployment</li>
             </ul>
             <a class="button button-dark" href={`${docs}/getting-started/quick-start`}>Read the full guide <Icon name="arrow-right" size={17} /></a>
+            <div class="pocket-download">
+              <p><strong>PrintBench Pocket</strong>Check your library and printers from your phone.</p>
+              <div class="pocket-actions">
+                <a class="app-store-badge" href={appStore} target="_blank" rel="noreferrer">
+                  <img src="/badges/app-store-black.svg" width="144" height="48" alt="Download on the App Store" />
+                </a>
+                <a class="open-link apk-link" href={pocketApk}><Icon name="download" size={15} /> Android APK</a>
+              </div>
+            </div>
           </div>
           <div class="terminal-wrap">
             <div class="terminal">
