@@ -282,6 +282,7 @@
   .pocket-download p { color: var(--muted); font-size: .8rem; line-height: 1.6; }
   .pocket-download strong { display: block; color: var(--ink); font-size: .88rem; }
   .pocket-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+  .screenshots .pocket-actions { justify-content: center; margin-top: 2rem; }
   .app-store-badge { display: inline-flex; padding: 0; transition: transform .2s ease; }
   .app-store-badge:hover { transform: translateY(-1px); }
   .app-store-badge img { display: block; width: auto; height: 48px; }

@@ -204,9 +204,15 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
           <div class="section-heading centered">
             <div class="section-kicker light"><span>03</span> See it in action</div>
             <h2>Your library, <em>as it really looks.</em></h2>
-            <p>Real screens from a running PrintBench instance. Tap or click any screenshot to take a closer look.</p>
+            <p>Explore the web interface and PrintBench Pocket. Tap or click any screenshot to take a closer look.</p>
           </div>
           <ScreenshotGallery />
+          <div class="pocket-actions">
+            <a class="app-store-badge" href={appStore} target="_blank" rel="noreferrer">
+              <img src="/badges/app-store-black.svg" width="144" height="48" alt="Download on the App Store" />
+            </a>
+            <a class="button button-light" href={pocketApk}><Icon name="download" size={17} /> Download for Android (APK)</a>
+          </div>
         </div>
       </section>
 
@@ -298,6 +304,7 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
         <div class="faq-list">
           <details open><summary>Will PrintBench rearrange my files?<Icon name="chevron-down" size={18} /></summary><p>No. Existing libraries are mounted read-only and indexed where they already live. A separate managed library can be enabled if you want browser uploads.</p></details>
           <details><summary>What file formats are supported?<Icon name="chevron-down" size={18} /></summary><p>PrintBench parses and previews STL, 3MF, OBJ and PLY files. It also understands sliced output and supporting files that belong with a model.</p></details>
+          <details><summary>Can I use PrintBench on my phone without the app?<Icon name="chevron-down" size={18} /></summary><p>Yes. Open your PrintBench server’s address in your phone’s browser. The web interface adapts to smaller screens.</p></details>
           <details><summary>What does it need to run?<Icon name="chevron-down" size={18} /></summary><p>Docker and Postgres. There is no Redis, Elasticsearch, message broker or native 3D rendering toolchain to operate.</p></details>
           <details><summary>Can I deploy it with Coolify?<Icon name="chevron-down" size={18} /></summary><p>Yes. The repository includes a production Docker Compose stack and a focused Coolify deployment guide covering domains, persistent storage and environment variables.</p></details>
         </div>
