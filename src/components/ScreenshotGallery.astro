@@ -57,11 +57,36 @@ const desktop: Shot[] = [
 ]
 
 const phone: Shot[] = [
-  { id: 'mobile-library', title: 'Library', caption: 'The whole library, on your phone.', alt: 'The model library on a phone, in a two column grid of thumbnails.' },
-  { id: 'mobile-model-3d', title: '3D preview', caption: 'Pinch and drag to inspect a model at the printer.', alt: 'A model page on a phone with an interactive 3D preview.' },
-  { id: 'mobile-search', title: 'Search', caption: 'Find the right file without leaving the workshop.', alt: 'Search results on a phone.' },
-  { id: 'mobile-queue', title: 'Print queue', caption: 'Check what is next from anywhere in the house.', alt: 'The print queue on a phone.' },
-  { id: 'mobile-filaments', title: 'Filaments', caption: 'See what is left on a spool before you start.', alt: 'The filament inventory on a phone.' },
+  {
+    id: 'pocket-models',
+    title: 'Models',
+    caption: 'Search your library or browse by thumbnail.',
+    alt: 'PrintBench Pocket showing a grid of models including a vase, a gear and a planter.',
+  },
+  {
+    id: 'pocket-model-details',
+    title: 'Model details',
+    caption: 'Check the print notes and add the model to your queue.',
+    alt: 'Helix vase with a preview, PLA print notes and an Add to queue button.',
+  },
+  {
+    id: 'pocket-printers',
+    title: 'Printers',
+    caption: 'Choose a printer to see its details.',
+    alt: 'The Printers screen listing Studio MK4S, Voron 2.4 and Mini+.',
+  },
+  {
+    id: 'pocket-queue',
+    title: 'Print queue',
+    caption: 'See what’s printing and which requests have priority.',
+    alt: 'The queue showing a vase in progress and a high-priority request for four gears.',
+  },
+  {
+    id: 'pocket-filaments',
+    title: 'Filaments',
+    caption: 'Check how much filament you have left before starting a print.',
+    alt: 'Five colour-coded filaments with remaining weights, including 96 grams of Marigold PETG.',
+  },
 ]
 
 const D = { w: 960, h: 600, fw: 1920, fh: 1200 }
@@ -102,10 +127,10 @@ const P = { w: 400, h: 866, fw: 780, fh: 1688 }
   </ul>
 
   <div class="phone-head">
-    <h3>Just as comfortable on a phone</h3>
-    <p>The same workspace, laid out for a small screen. Handy at the printer.</p>
+    <h3>PrintBench in your pocket</h3>
+    <p>Browse your library, manage your queue and keep an eye on your printers with PrintBench Pocket for iPhone and Android.</p>
   </div>
-  <ul class="phone-row" aria-label="Mobile screenshots" tabindex="-1">
+  <ul class="phone-row" aria-label="PrintBench Pocket screenshots on Android" tabindex="-1">
     {phone.map((shot) => (
       <li class="phone-card">
         <button
@@ -118,7 +143,7 @@ const P = { w: 400, h: 866, fw: 780, fh: 1688 }
           data-title={shot.title}
           data-caption={shot.caption}
           data-alt={shot.alt}
-          aria-label={`View larger: ${shot.title} on mobile`}
+          aria-label={`View larger: ${shot.title} in PrintBench Pocket`}
         >
           <img src={`/screenshots/${shot.id}-thumb.webp`} width={P.w} height={P.h} alt={shot.alt} loading="lazy" decoding="async" />
         </button>
@@ -179,7 +204,7 @@ const P = { w: 400, h: 866, fw: 780, fh: 1688 }
   /* ---- phones ---- */
   .phone-head { text-align: center; }
   .phone-head h3 { color: #f0f6f6; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 650; letter-spacing: -.03em; }
-  .phone-head p { margin-top: .6rem; color: #8ea0a8; }
+  .phone-head p { max-width: 60ch; margin: .6rem auto 0; color: #8ea0a8; }
   .phone-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4rem; margin-top: -2.5rem; }
   .phone-card { display: grid; gap: .9rem; text-align: center; }
   .phone-shot { aspect-ratio: 400 / 866; border-radius: 22px; border-width: 4px; border-color: #26323b; background: #0a1016; }
