@@ -4,7 +4,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     open-pull-requests-limit: 5
     # `@astrojs/check` and `typescript` are declared as `latest`, so the lockfile is
     # what actually pins them. Grouping keeps one weekly PR instead of one per package;
@@ -17,11 +17,17 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: 06:00
+      timezone: GB
 
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: 06:00
+      timezone: GB
     ignore:
       # The Node major in the Dockerfile must match `node-version` in ci.yml, so a
       # Node major bump is a deliberate two-file change, not a bot PR.
