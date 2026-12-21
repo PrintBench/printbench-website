@@ -16,18 +16,18 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
-      time: 06:00
-      timezone: GB
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/London"
 
   - package-ecosystem: docker
     directory: /
     schedule:
-      interval: weekly
-      day: monday
-      time: 06:00
-      timezone: GB
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/London"
     ignore:
       # The Node major in the Dockerfile must match `node-version` in ci.yml, so a
       # Node major bump is a deliberate two-file change, not a bot PR.
