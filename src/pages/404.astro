@@ -1,0 +1,57 @@
+---
+import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const docs = 'https://docs.printbench.app'
+const demo = 'https://demo.printbench.app'
+---
+
+<BaseLayout title="Page not found | PrintBench" description="This page does not exist on printbench.app.">
+  <meta slot="head" name="robots" content="noindex" />
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader />
+
+  <main id="main">
+    <div class="hero-shell">
+      <div class="not-found container">
+        <h1>Page not found</h1>
+        <p>The page may have moved, or the link may be mistyped. Try one of these instead.</p>
+        <ul>
+          <li><a class="button button-primary" href="/">Homepage</a></li>
+          <li><a class="button button-ghost" href="/features/">Features</a></li>
+          <li><a class="button button-ghost" href={docs}>Documentation</a></li>
+          <li><a class="button button-ghost" href="/news/">News</a></li>
+          <li><a class="button button-ghost" href={demo} target="_blank" rel="noreferrer">Live demo</a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    padding-block: clamp(8rem, 15vw, 11rem) clamp(4rem, 10vw, 8rem);
+    color: #c0cbd0;
+  }
+
+  .not-found h1 {
+    margin-bottom: 1.25rem;
+    color: #f2f7f7;
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    font-weight: 650;
+    letter-spacing: -.06em;
+    line-height: 1;
+  }
+
+  .not-found p { max-width: 52ch; line-height: 1.65; }
+
+  .not-found ul { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; padding: 0; list-style: none; }
+
+  @media (max-width: 650px) {
+    .not-found li { width: 100%; }
+  }
+</style>
