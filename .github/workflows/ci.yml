@@ -76,5 +76,11 @@ jobs:
           redirect=$(curl -sS -o /dev/null -D - http://localhost:8080/features | tr -d '\r')
           grep -q '^HTTP/1.1 301' <<<"$redirect"
           grep -qx 'Location: /features/' <<<"$redirect"
+
+          # Search engines and link previews need these to exist.
+          curl -fsS http://localhost:8080/robots.txt | grep -qx 'Sitemap: https://printbench.app/sitemap-index.xml'
+          curl -fsS http://localhost:8080/sitemap-index.xml -o /dev/null
+          curl -fsS http://localhost:8080/sitemap-0.xml | grep -q '<loc>https://printbench.app/features/</loc>'
+          curl -fsS http://localhost:8080/og-card.png -o /dev/null
           trap - EXIT
           docker rm -f printbench-website-ci
