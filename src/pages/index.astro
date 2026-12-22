@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { homepageData } from '../lib/structured-data'
 import GitHubStars from '../components/GitHubStars.astro'
 import Icon from '../components/Icon.astro'
 import ProductPreview from '../components/ProductPreview.astro'
@@ -15,9 +16,14 @@ const composeDownload = `${github}/releases/latest/download/compose.yaml`
 const appStore = 'https://apps.apple.com/us/app/printbench-pocket/id6848558150'
 // Pocket's iOS and Android releases share one repo, so link the Android tag directly. Bump on each APK release.
 const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/download/android-v1.1.0/PrintBench-Pocket.apk'
+
+const structuredData = homepageData(
+  Astro.site!,
+  'A self-hosted 3D print library for STL, 3MF, OBJ and PLY files, with search, previews, print history and filament tracking.',
+)
 ---
 
-<BaseLayout>
+<BaseLayout structuredData={structuredData}>
   <a class="skip-link" href="#main">Skip to content</a>
 
     <SiteHeader />
@@ -26,17 +32,18 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
       <div class="hero-shell">
       <section class="hero container" id="top">
         <div class="hero-copy reveal">
+          <p class="hero-eyebrow">Self-hosted 3D print library</p>
           <h1>Your whole 3D print library.<br /><em>Ready when you are.</em></h1>
           <p class="hero-lede">
-            PrintBench turns folders full of STL, 3MF, OBJ and PLY files into a visual, searchable workspace without moving or renaming a thing.
+            PrintBench turns folders full of STL, 3MF, OBJ and PLY files into a visual, searchable library without moving or renaming a thing.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#get-started">Get started <Icon name="arrow-right" size={17} /></a>
             <a class="button button-ghost" href={demo} target="_blank" rel="noreferrer"><Icon name="play" size={17} /> Try the live demo</a>
           </div>
           <ul class="hero-proof" aria-label="Key benefits">
-            <li><Icon name="check" size={15} /> Self-hosted</li>
-            <li><Icon name="check" size={15} /> Postgres only</li>
+            <li><Icon name="check" size={15} /> Free and open source</li>
+            <li><Icon name="check" size={15} /> Runs on your own hardware</li>
             <li><Icon name="check" size={15} /> Docker ready</li>
           </ul>
         </div>
@@ -63,8 +70,8 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
       <section class="intro section container" id="features">
         <div class="section-kicker"><span>01</span> Your library, upgraded</div>
         <div class="intro-heading">
-          <h2>Your files already have a home.<br />Now give them a <em>workspace.</em></h2>
-          <p>Keep the folder structure that works for you. PrintBench adds the visual layer, metadata and workflow that a file browser cannot.</p>
+          <h2>Organise your STL files<br />without <em>moving them.</em></h2>
+          <p>Your files already have a home. Keep your folders as they are, and PrintBench adds the thumbnails, search and print records that a file browser can’t.</p>
         </div>
 
         <div class="value-grid">
@@ -114,7 +121,7 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
           </article>
         </div>
         <div class="features-more">
-          <p>And that is before the backups, audit trail, resumable uploads and S3 support.</p>
+          <p>And that is before backups, shared access and cloud storage support.</p>
           <a class="button button-dark" href="/features/">See all features <Icon name="arrow-right" size={17} /></a>
         </div>
       </section>
@@ -123,17 +130,17 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
         <div class="container">
           <div class="section-heading centered">
             <div class="section-kicker"><span>02</span> Built for the whole bench</div>
-            <h2>Everything between <em>downloaded</em> and <em>done.</em></h2>
-            <p>One calm interface for the files, context and actions around every print.</p>
+            <h2>Search, preview and print <em>your 3D models.</em></h2>
+            <p>Everything between downloaded and done, in one calm place.</p>
           </div>
 
           <div class="bento-grid">
             <article class="bento-card bento-wide library-card">
               <div class="bento-copy">
                 <span class="icon-chip"><Icon name="folder" size={19} /></span>
-                <h3>Index in place. Stay in control.</h3>
-                <p>Point PrintBench at an existing folder and it is mounted read-only. Your carefully organised files are never moved, renamed or deleted.</p>
-                <span class="text-link">Local disks, NAS mounts and S3 <Icon name="arrow-right" size={15} /></span>
+                <h3>Keeps your folders as they are</h3>
+                <p>Point PrintBench at a folder you already have. It can only read it, so your carefully organised files are never moved, renamed or deleted.</p>
+                <span class="text-link">Local disks, NAS drives and S3 <Icon name="arrow-right" size={15} /></span>
               </div>
               <div class="folder-map" aria-hidden="true">
                 <div class="folder-root"><Icon name="database" size={15} /><strong>/models</strong><small>Read only</small></div>
@@ -146,8 +153,8 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
 
             <article class="bento-card preview-card">
               <span class="icon-chip"><Icon name="sparkle" size={19} /></span>
-              <h3>Previews without the baggage</h3>
-              <p>A pure TypeScript rasteriser creates deterministic thumbnails. There is no native 3D toolchain to install or maintain.</p>
+              <h3>Thumbnails, made for you</h3>
+              <p>PrintBench makes a picture of each model automatically, so you can see what a file is before you open it. There’s nothing extra to install.</p>
               <div class="wire-model" aria-hidden="true"><svg viewBox="0 0 260 150" fill="none"><path d="m58 116 9-65 60-30 69 29 8 66-72 22-74-22Z"/><path d="m67 51 65 87 64-88M58 116 127 21l77 95M67 51l129-1-64 88M127 21l5 117"/><path d="m96 38 36 100 29-102"/></svg><span>12.4M triangles</span></div>
             </article>
 
@@ -184,15 +191,15 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
 
             <article class="bento-card safety-card">
               <span class="icon-chip"><Icon name="shield" size={19} /></span>
-              <h3>Designed to protect the library</h3>
-              <p>Scan guardrails spot an unplugged drive before it looks like mass deletion. Health checks surface missing, duplicated or unreadable files.</p>
+              <h3>Looks after your library</h3>
+              <p>An unplugged drive isn’t mistaken for deleted files, so your tags and history stay put. Health checks point out missing, duplicate or unreadable files.</p>
               <div class="health-meter"><div><span><Icon name="check" size={13} /></span><p><strong>Library healthy</strong><small>842 models checked</small></p></div><b>100%</b></div>
             </article>
 
             <article class="bento-card search-card">
               <span class="icon-chip"><Icon name="search" size={19} /></span>
-              <h3>Search that understands a print library</h3>
-              <p>Typo-friendly matching, shareable filters and facets answer the questions you actually ask, such as “what have I never printed?”</p>
+              <h3>Search that forgives typos</h3>
+              <p>Find a model even if you misspell it, then narrow the results with filters to answer questions such as “what have I never printed?”</p>
               <div class="facet-list"><span><i></i> Pre-supported <b>86</b></span><span><i class="on"></i> Never printed <b>319</b></span><span><i></i> No preview <b>12</b></span></div>
             </article>
           </div>
@@ -203,7 +210,7 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
         <div class="container">
           <div class="section-heading centered">
             <div class="section-kicker light"><span>03</span> See it in action</div>
-            <h2>Your library, <em>as it really looks.</em></h2>
+            <h2>See the 3D print library <em>in action.</em></h2>
             <p>Explore the web interface and PrintBench Pocket. Tap or click any screenshot to take a closer look.</p>
           </div>
           <ScreenshotGallery />
@@ -219,14 +226,14 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
       <section class="steps section container" id="workflow">
         <div class="steps-heading">
           <div class="section-kicker"><span>04</span> From folder to workspace</div>
-          <h2>Up and running in<br /><em>three quiet steps.</em></h2>
+          <h2>Set up your library<br /><em>in three steps.</em></h2>
           <p>PrintBench works with the library you already have. No migration project required.</p>
         </div>
         <ol class="steps-list">
           <li>
             <span class="step-number">01</span>
             <div class="step-icon"><Icon name="folder" size={23} /></div>
-            <div><h3>Point it at your files</h3><p>Mount a local folder, NAS share or connect S3-compatible storage. Existing libraries stay read-only.</p></div>
+            <div><h3>Point it at your files</h3><p>Mount a local folder, NAS share or connect S3-compatible storage. PrintBench only reads your existing folders.</p></div>
           </li>
           <li>
             <span class="step-number">02</span>
@@ -245,8 +252,8 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
         <div class="open-grid container">
           <div class="open-copy">
             <div class="section-kicker light"><span>05</span> Open by design</div>
-            <h2>Your workshop.<br />Your data. <em>Your code.</em></h2>
-            <p>PrintBench is free, open source and self-hosted. Run it on hardware you control, inspect every line, and shape it around your bench.</p>
+            <h2>Free, open source<br />and <em>self-hosted.</em></h2>
+            <p>Your workshop, your data, your code. Run PrintBench on hardware you control, inspect every line, and shape it around your bench.</p>
             <div class="open-actions">
               <a class="button button-light" href={github} target="_blank" rel="noreferrer">
                 <Icon name="github" size={18} /> View the repository
@@ -271,8 +278,8 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
         <div class="install-panel">
           <div class="install-copy">
             <div class="section-kicker"><span>06</span> Start your workspace</div>
-            <h2>Bring your library<br /><em>to the bench.</em></h2>
-            <p>With Docker and Compose installed, <a href={composeDownload}>download <code>compose.yaml</code></a> into an empty folder and run the command in that folder. Then open PrintBench and create your admin account.</p>
+            <h2>Install PrintBench<br /><em>with Docker.</em></h2>
+            <p>With Docker and Compose installed, <a href={composeDownload}>download <code>compose.yaml</code></a> into an empty folder. Already have a collection? Add the <code>.env</code> file shown here, then run the command in that folder.</p>
             <ul>
               <li><Icon name="check" size={15} /> No Redis or message broker</li>
               <li><Icon name="check" size={15} /> Clear backup and upgrade path</li>
@@ -291,18 +298,33 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
           </div>
           <div class="terminal-wrap">
             <div class="terminal">
-              <div class="terminal-bar"><span></span><span></span><span></span><small>Quick start</small><button type="button" data-copy-button aria-label="Copy quick start command"><Icon name="code" size={15} /><span>Copy</span></button></div>
+              <div class="terminal-bar"><span></span><span></span><span></span><small>Quick start</small></div>
+              <p class="terminal-label"><span>1. Save as <code>.env</code> beside <code>compose.yaml</code>, using your folder’s path</span></p>
+              <pre><code>LIBRARY_PATH=/path/to/your/models</code></pre>
+              <p class="terminal-note">Starting fresh? Skip this file.</p>
+              <div class="terminal-label"><span>2. Start PrintBench</span><button type="button" data-copy-button aria-label="Copy quick start command"><Icon name="code" size={15} /><span>Copy</span></button></div>
               <pre data-copy-source><code><span class="prompt">$</span> docker compose up -d</code></pre>
-              <div class="terminal-status"><span>Open PrintBench after startup</span><a href="http://localhost:8080">localhost:8080 <Icon name="arrow-right" size={13} /></a></div>
+              <div class="terminal-status"><span>On the computer running Docker, open</span><a href="http://localhost:8080">localhost:8080 <Icon name="arrow-right" size={13} /></a></div>
+            </div>
+            <div class="next-steps">
+              <h3>Then, in PrintBench</h3>
+              <ol>
+                <li>Create your admin account.</li>
+                <li><strong>Existing collection:</strong> add a library, choose <b>Files I already have</b>, select <code>/libraries</code> and run the first scan. PrintBench can only read your folder.</li>
+                <li><strong>Starting fresh:</strong> add a library, choose <b>Somewhere to upload to</b>, then use the <b>Upload</b> page.</li>
+              </ol>
+              <p><a href={`${docs}/getting-started/first-run`}>First run walkthrough</a></p>
+              <p>Installing on a NAS or server? PrintBench only accepts connections from that machine at first. See <a href={`${docs}/deploy/reverse-proxy`}>remote access</a>.</p>
             </div>
           </div>
         </div>
       </section>
 
       <section class="faq container">
-        <div class="faq-heading"><div class="section-kicker"><span>?</span> Good to know</div><h2>Before you make room<br /><em>on the bench.</em></h2></div>
+        <div class="faq-heading"><div class="section-kicker"><span>?</span> Good to know</div><h2>Questions before<br /><em>you install.</em></h2></div>
         <div class="faq-list">
-          <details open><summary>Will PrintBench rearrange my files?<Icon name="chevron-down" size={18} /></summary><p>No. Existing libraries are mounted read-only and indexed where they already live. A separate managed library can be enabled if you want browser uploads.</p></details>
+          <details open><summary>Will PrintBench rearrange my files?<Icon name="chevron-down" size={18} /></summary><p>No. PrintBench can only read your existing folders, and indexes files where they already live. If you want to upload through the browser, add a separate uploads library.</p></details>
+          <details><summary>What does it cost?<Icon name="chevron-down" size={18} /></summary><p>Nothing. PrintBench and the PrintBench Pocket app are free, and PrintBench is open source. You run it on your own hardware. <a href="/pricing/">See pricing</a>.</p></details>
           <details><summary>What file formats are supported?<Icon name="chevron-down" size={18} /></summary><p>PrintBench parses and previews STL, 3MF, OBJ and PLY files. It also understands sliced output and supporting files that belong with a model.</p></details>
           <details><summary>Can I use PrintBench on my phone without the app?<Icon name="chevron-down" size={18} /></summary><p>Yes. Open your PrintBench server’s address in your phone’s browser. The web interface adapts to smaller screens.</p></details>
           <details><summary>What does it need to run?<Icon name="chevron-down" size={18} /></summary><p>Docker and Postgres. There is no Redis, Elasticsearch, message broker or native 3D rendering toolchain to operate.</p></details>

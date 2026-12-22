@@ -35,6 +35,13 @@ order: 10
 Track spools and record how much filament each print uses.
 ```
 
+## After a PrintBench release
+
+- [ ] Add what shipped to [`src/content/roadmap/`](src/content/roadmap/).
+- [ ] Add or change features in [`src/data/features.ts`](src/data/features.ts).
+- [ ] Add a news post in [`src/content/news/`](src/content/news/), or decide the release doesn't need one.
+- [ ] Update the APK link if PrintBench Pocket has a new Android release.
+
 ## Production build
 
 ```bash

@@ -58,5 +58,30 @@ jobs:
 
           curl -fsS http://localhost:8080/health
           curl -fsS http://localhost:8080/ -o /dev/null
+
+          # A missing page keeps the 404 status and shows the site's own page.
+          status=$(curl -sS -o missing.html -w '%{http_code}' http://localhost:8080/not-a-page)
+          test "$status" = 404
+          grep -q '<h1[^>]*>Page not found</h1>' missing.html
+
+          # Only hashed files are cached for good; the rest must pick up changes.
+          cache() { curl -fsSI "http://localhost:8080$1" | tr -d '\r' | sed -n 's/^Cache-Control: //p'; }
+          asset=$(curl -fsS http://localhost:8080/ | grep -o '/_astro/[^"]*\.css' | head -n 1)
+          test "$(cache "$asset")" = 'public, max-age=31536000, immutable'
+          test "$(cache /favicon.svg)" = 'public, max-age=86400, must-revalidate'
+          test "$(cache /)" = 'no-cache'
+          test "$(cache /news/rss.xml)" = 'no-cache'
+
+          # The trailing-slash redirect must not send HTTPS visitors back to HTTP.
+          redirect=$(curl -sS -o /dev/null -D - http://localhost:8080/features | tr -d '\r')
+          grep -q '^HTTP/1.1 301' <<<"$redirect"
+          grep -qx 'Location: /features/' <<<"$redirect"
+
+          # Search engines and link previews need these to exist.
+          curl -fsS http://localhost:8080/robots.txt | grep -qx 'Sitemap: https://printbench.app/sitemap-index.xml'
+          curl -fsS http://localhost:8080/sitemap-index.xml -o /dev/null
+          curl -fsS http://localhost:8080/sitemap-0.xml | grep -q '<loc>https://printbench.app/features/</loc>'
+          curl -fsS http://localhost:8080/og-card.png -o /dev/null
+          curl -fsS http://localhost:8080/ | grep '"@type":"SoftwareApplication"' > /dev/null
           trap - EXIT
           docker rm -f printbench-website-ci
