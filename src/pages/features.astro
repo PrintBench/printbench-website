@@ -40,11 +40,23 @@ const demo = 'https://demo.printbench.app'
               <p>{group.summary}</p>
             </div>
           </div>
+          {group.screenshot && (
+            <img
+              class="feature-shot"
+              src={`/screenshots/${group.screenshot.id}-thumb.webp`}
+              width="960"
+              height="600"
+              alt={group.screenshot.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <ul class="feature-list">
             {group.features.map((feature) => (
               <li class="feature-item">
                 <h3>{feature.title}</h3>
                 <p>{feature.body}</p>
+                {feature.link && <a href={`${docs}/${feature.link.path}`}>{feature.link.text}</a>}
               </li>
             ))}
           </ul>
@@ -135,6 +147,24 @@ const demo = 'https://demo.printbench.app'
     color: var(--muted);
     line-height: 1.55;
   }
+
+  .feature-shot {
+    width: min(100%, 44rem);
+    height: auto;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .feature-item a {
+    display: inline-block;
+    margin-top: .75rem;
+    color: var(--accent-dark);
+    font-size: .88rem;
+    font-weight: 650;
+  }
+
+  .feature-item a:hover { text-decoration: underline; }
 
   .feature-list {
     display: grid;
