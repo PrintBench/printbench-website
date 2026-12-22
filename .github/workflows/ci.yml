@@ -63,5 +63,13 @@ jobs:
           status=$(curl -sS -o missing.html -w '%{http_code}' http://localhost:8080/not-a-page)
           test "$status" = 404
           grep -q '<h1[^>]*>Page not found</h1>' missing.html
+
+          # Only hashed files are cached for good; the rest must pick up changes.
+          cache() { curl -fsSI "http://localhost:8080$1" | tr -d '\r' | sed -n 's/^Cache-Control: //p'; }
+          asset=$(curl -fsS http://localhost:8080/ | grep -o '/_astro/[^"]*\.css' | head -n 1)
+          test "$(cache "$asset")" = 'public, max-age=31536000, immutable'
+          test "$(cache /favicon.svg)" = 'public, max-age=86400, must-revalidate'
+          test "$(cache /)" = 'no-cache'
+          test "$(cache /news/rss.xml)" = 'no-cache'
           trap - EXIT
           docker rm -f printbench-website-ci
