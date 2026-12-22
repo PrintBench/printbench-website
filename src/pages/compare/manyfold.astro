@@ -1,0 +1,36 @@
+---
+import CompareLayout from '../../layouts/CompareLayout.astro'
+
+const manyfold = 'https://manyfold.app'
+---
+
+<CompareLayout
+  title="PrintBench vs Manyfold: self-hosted 3D model libraries | PrintBench"
+  heading="PrintBench or Manyfold?"
+  description="Both are free, open source, self-hosted libraries for 3D print files. They put their effort in different places."
+  checked={new Date('2026-12-22')}
+>
+  <p>This page is written by the PrintBench project, so weigh it accordingly. It compares Manyfold 0.156.0, based on its own website and documentation.</p>
+
+  <h2>What both do</h2>
+  <p>Run in Docker under the AGPL-3.0 licence, scan folders of models, show 3D previews, organise with tags, creators and collections, support several users, use local disk or S3-compatible storage, and send sliced files to OctoPrint and Moonraker.</p>
+
+  <h2>Choose Manyfold if</h2>
+  <ul>
+    <li>You want to publish models or follow other people’s libraries. It supports <a href={`${manyfold}/features`}>federation over ActivityPub</a>.</li>
+    <li>You want the app to <a href={manyfold}>reorganise and rename your files</a> using your tags and other details. PrintBench deliberately does not.</li>
+    <li>You import from Cults3D or MyMiniFactory, which are among its <a href={`${manyfold}/manual/integrations.html`}>integrations</a>.</li>
+    <li>You want one container with no separate database, which its <a href={`${manyfold}/sysadmin/configuration.html`}>solo image</a> offers.</li>
+    <li>You want some slicing inside the app, which its features page lists.</li>
+  </ul>
+
+  <h2>Choose PrintBench if</h2>
+  <ul>
+    <li>You want your existing folders indexed and left exactly as they are.</li>
+    <li>You want <a href="/print-queue/">a print queue and print history</a> and <a href="/filament-inventory/">filament tracking</a>. We did not find these in Manyfold’s documentation.</li>
+    <li>You import from MakerWorld or Printables, which Manyfold’s integrations page does not list.</li>
+    <li>You want to open models in your slicer from the browser, or use the <a href="/pocket/">iPhone and Android app</a>. We did not find slicer links or a phone app in Manyfold’s documentation.</li>
+  </ul>
+
+  <p>Both projects change quickly. Check <a href={`${manyfold}/features`}>Manyfold’s current features</a> before you decide, and <a href="https://github.com/PrintBench/printbench-website/issues">tell us</a> if something here is out of date.</p>
+</CompareLayout>

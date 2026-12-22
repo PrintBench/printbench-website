@@ -1,0 +1,26 @@
+---
+import CompareLayout from '../../layouts/CompareLayout.astro'
+---
+
+<CompareLayout
+  title="PrintBench vs Printables and MakerWorld collections | PrintBench"
+  heading="PrintBench or your saved models on Printables and MakerWorld?"
+  description="Saved collections are for finding and sharing other people’s models. PrintBench keeps your own copy. Most people can use both."
+  checked={new Date('2026-12-22')}
+>
+  <h2>When the sites are the better choice</h2>
+  <p>For discovering models, following creators and saving something for later, use Printables and MakerWorld. There is nothing to run. MakerWorld can also send a creator’s print profile to a Bambu printer, which PrintBench cannot do.</p>
+
+  <h2>Where a saved list falls short</h2>
+  <ul>
+    <li>It points at a page someone else controls. MakerWorld users describe saved models <a href="https://forum.bambulab.com/t/why-not-tell-us-which-unavailable-models-are-hidden/53710">becoming unavailable without being told which</a>.</li>
+    <li>It does not cover files from elsewhere, your own designs or your remixes.</li>
+    <li>Each site only knows about its own models.</li>
+  </ul>
+
+  <h2>Using them together</h2>
+  <p>Keep browsing on the sites. When you find something you want to keep, <a href="/model-import/">import it into PrintBench</a>, which saves the files with their creator, licence and source link on your own server.</p>
+
+  <h2>Limits to know about</h2>
+  <p>PrintBench imports one model page at a time, not a whole collection. Printables imports cover public, free models. MakerWorld needs your account cookie, and both rely on interfaces the sites do not document. Importing a model does not change what its licence lets you do with it.</p>
+</CompareLayout>
