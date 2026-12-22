@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { homepageData } from '../lib/structured-data'
 import GitHubStars from '../components/GitHubStars.astro'
 import Icon from '../components/Icon.astro'
-import ProductPreview from '../components/ProductPreview.astro'
 import ScreenshotGallery from '../components/ScreenshotGallery.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import SiteHeader from '../components/SiteHeader.astro'
@@ -50,10 +49,16 @@ const structuredData = homepageData(
 
         <div class="hero-visual reveal reveal-delay">
           <div class="preview-glow"></div>
-          <ProductPreview />
-          <div class="format-orbit format-stl">STL</div>
-          <div class="format-orbit format-3mf">3MF</div>
-          <div class="format-orbit format-obj">OBJ</div>
+          <img
+            class="hero-shot"
+            src="/screenshots/library.webp"
+            srcset="/screenshots/library-thumb.webp 960w, /screenshots/library.webp 1920w"
+            sizes="(max-width: 900px) min(100vw, 700px), 760px"
+            width="1920"
+            height="1200"
+            alt="The PrintBench model library: a grid of rendered thumbnails for vases, gridfinity bins, a chess pawn and more."
+            fetchpriority="high"
+          />
         </div>
       </section>
 
