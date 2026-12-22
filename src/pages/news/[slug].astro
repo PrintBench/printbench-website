@@ -4,6 +4,7 @@ import { render } from 'astro:content'
 import Icon from '../../components/Icon.astro'
 import NewsLayout from '../../layouts/NewsLayout.astro'
 import { formatNewsDate, getNewsPosts, isoDate } from '../../lib/news'
+import { newsPostData } from '../../lib/structured-data'
 
 export const getStaticPaths = (async () => {
   const posts = await getNewsPosts()
@@ -12,9 +13,18 @@ export const getStaticPaths = (async () => {
 
 const { post } = Astro.props
 const { Content } = await render(post)
+const structuredData = newsPostData(Astro.site!, {
+  path: `/news/${post.id}/`,
+  title: post.data.title,
+  description: post.data.description,
+  published: post.data.date,
+  modified: post.data.updated,
+})
 ---
 
-<NewsLayout title={`${post.data.title} | PrintBench`} description={post.data.description}>
+<NewsLayout title={`${post.data.title} | PrintBench`} description={post.data.description} type="article" structuredData={structuredData}>
+  <meta slot="head" property="article:published_time" content={isoDate(post.data.date)} />
+  {post.data.updated && <meta slot="head" property="article:modified_time" content={isoDate(post.data.updated)} />}
   <Fragment slot="hero">
     <p class="news-meta">
       <time datetime={isoDate(post.data.date)}>{formatNewsDate(post.data.date)}</time>

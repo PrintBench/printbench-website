@@ -82,5 +82,6 @@ jobs:
           curl -fsS http://localhost:8080/sitemap-index.xml -o /dev/null
           curl -fsS http://localhost:8080/sitemap-0.xml | grep -q '<loc>https://printbench.app/features/</loc>'
           curl -fsS http://localhost:8080/og-card.png -o /dev/null
+          curl -fsS http://localhost:8080/ | grep '"@type":"SoftwareApplication"' > /dev/null
           trap - EXIT
           docker rm -f printbench-website-ci

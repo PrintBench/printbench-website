@@ -19,6 +19,8 @@ const news = defineCollection({
     // Shown on the index and used as the page's meta description, so keep it to a sentence or two.
     description: z.string().trim().min(1),
     date: z.coerce.date(),
+    // Set when a published post is changed in a way readers should know about.
+    updated: z.coerce.date().optional(),
     // Drafts render in `astro dev` so they can be previewed, but are left out of the built site.
     draft: z.boolean().default(false),
   }),
