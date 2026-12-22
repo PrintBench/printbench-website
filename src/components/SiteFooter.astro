@@ -1,10 +1,12 @@
 ---
 import Icon from './Icon.astro'
 import Logo from './Logo.astro'
+import { showGuidesLink } from '../lib/guides'
 
 const github = 'https://github.com/PrintBench/printbench'
 const docs = 'https://docs.printbench.app'
 const demo = 'https://demo.printbench.app'
+const guides = await showGuidesLink()
 ---
 
 <footer>
@@ -22,6 +24,7 @@ const demo = 'https://demo.printbench.app'
         <a href="/#workflow">How it works</a>
         <a href="/roadmap/">Roadmap</a>
         <a href="/news/">News</a>
+        {guides && <a href="/guides/">Guides</a>}
         <a href="/#get-started">Get started</a>
       </div>
       <div>

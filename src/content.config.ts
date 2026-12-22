@@ -26,4 +26,18 @@ const news = defineCollection({
   }),
 })
 
-export const collections = { roadmap, news }
+const guides = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string().trim().min(1),
+    // Shown on the index and used as the page's meta description.
+    description: z.string().trim().min(1),
+    author: z.string().trim().min(1),
+    date: z.coerce.date(),
+    updated: z.coerce.date(),
+    // Drafts render in `astro dev` so they can be previewed, but are left out of the built site.
+    draft: z.boolean().default(false),
+  }),
+})
+
+export const collections = { roadmap, news, guides }

@@ -35,6 +35,10 @@ order: 10
 Track spools and record how much filament each print uses.
 ```
 
+## Guides
+
+Guides live in `src/content/guides/`. One with `draft: true` shows in `npm run dev` but is not built. `/guides/` appears once one guide is published, and the header and footer link to it once three are. Guides link to each other, so publish a guide only when the ones it links to are published too.
+
 ## After a PrintBench release
 
 - [ ] Add what shipped to [`src/content/roadmap/`](src/content/roadmap/).
