@@ -2,6 +2,7 @@
 title: Why PrintBench is moving to the AGPL
 description: From v0.13.0, PrintBench is licensed under the GNU AGPL-3.0 instead of MIT. Here’s what changes, what stays the same, and why we made the switch.
 date: 2026-12-16
+updated: 2026-12-22
 ---
 
 *Updated 22 December 2026: this change took effect in [v0.13.0](/news/printbench-0-13-0/).*

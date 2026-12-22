@@ -6,16 +6,22 @@ interface Props {
   description?: string
   // For pages that must stay out of search results, such as the 404 page.
   noindex?: boolean
+  type?: 'website' | 'article'
+  structuredData?: object
 }
 
 const {
   title = 'PrintBench | Self-hosted 3D print library for STL and 3MF files',
   description = 'Free, open source and self-hosted. Search, preview and organise your STL, 3MF, OBJ and PLY files without moving them, then track prints and filament.',
   noindex = false,
+  type = 'website',
+  structuredData,
 } = Astro.props
 
 const url = new URL(Astro.url.pathname, Astro.site)
 const image = new URL('/og-card.png', Astro.site)
+
+const jsonLd = structuredData && JSON.stringify(structuredData).replace(/</g, '\\u003c')
 ---
 
 <!doctype html>
@@ -26,7 +32,7 @@ const image = new URL('/og-card.png', Astro.site)
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#10171f" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="PrintBench" />
@@ -46,6 +52,7 @@ const image = new URL('/og-card.png', Astro.site)
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="PrintBench News" href="/news/rss.xml" />
     <title>{title}</title>
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <slot name="head" />
   </head>
   <body>
