@@ -25,7 +25,7 @@ const groups = await Promise.all((await getRoadmapGroups()).map(async ({ id, lab
 ---
 
 <BaseLayout title={title} description={description}>
-  <link slot="head" rel="alternate" type="application/rss+xml" title={title} href="/roadmap/rss.xml" />
+  <link slot="head" rel="alternate" type="application/rss+xml" title="PrintBench roadmap" href="/roadmap/rss.xml" />
   <a class="skip-link" href="#main">Skip to content</a>
   <SiteHeader />
 
