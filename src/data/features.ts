@@ -20,6 +20,8 @@ export interface FeatureGroup {
   icon: IconName
   // A screenshot from public/screenshots that shows this group.
   screenshot?: { id: string; alt: string }
+  // A page on this site that goes further into this group.
+  page?: { href: string; text: string }
   features: Feature[]
 }
 
@@ -57,6 +59,7 @@ export const featureGroups: FeatureGroup[] = [
   },
   {
     id: 'print',
+    page: { href: '/print-queue/', text: 'More about the queue and print history' },
     title: 'From file to finished print',
     summary: 'Carry a model through slicing, printing and the result, then remember what happened.',
     icon: 'printer',
@@ -73,6 +76,7 @@ export const featureGroups: FeatureGroup[] = [
   },
   {
     id: 'filament',
+    page: { href: '/filament-inventory/', text: 'More about filament tracking' },
     title: 'Filament',
     summary: 'Know what is on the shelf and what each print really cost.',
     icon: 'database',
@@ -85,6 +89,7 @@ export const featureGroups: FeatureGroup[] = [
   },
   {
     id: 'import',
+    page: { href: '/model-import/', text: 'More about importing models' },
     title: 'Import and upload',
     summary: 'Get models in from wherever they live, without retyping details.',
     icon: 'upload',

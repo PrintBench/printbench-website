@@ -1,0 +1,28 @@
+---
+import FocusLayout from '../layouts/FocusLayout.astro'
+---
+
+<FocusLayout
+  title="3D print queue and print history for homes and makerspaces | PrintBench"
+  description="Collect print requests from your household or makerspace, set priorities, then record settings, filament and success rate for each model. Self-hosted."
+  heading="One queue for everything people ask you to print"
+  intro="Requests go on a shared list, and finished prints are recorded against the model they came from."
+  screenshot={{ id: 'queue', width: 1920, height: 1200, alt: 'The print queue with several requests, their priorities, and one already printing.' }}
+  guide={{ path: 'guide/print-queue', text: 'Read the print queue guide' }}
+>
+  <h2>The problem</h2>
+  <p>“Can you print me a cable clip?” arrives in a chat, at the dinner table or across the workshop, and gets forgotten. Later, you can’t remember which settings worked the last time you printed something like it.</p>
+
+  <h2>How PrintBench handles it</h2>
+  <ul>
+    <li>Anyone with an account can ask for a print, even without a file yet. “Something to hold the kitchen roll” is a fine request.</li>
+    <li>Paste a list and each line becomes a request, with counts such as “x4” picked up.</li>
+    <li>Requests can be low, normal or high priority. Members start, finish or cancel them.</li>
+    <li>Marking a request printed records it in the print history, if the request is linked to a model.</li>
+    <li>The history keeps the outcome, settings, filament, duration, rating and notes, and shows a success rate for each model.</li>
+  </ul>
+
+  <h2>Will it suit you?</h2>
+  <p>It suits a household, club or small team where a few people ask and one or two do the printing.</p>
+  <p>It is a list of requests, not a print farm scheduler: it does not assign jobs to printers or start them for you. People need an account to add a request. Only an exact name is linked to a model automatically, and a request with no model leaves no history entry.</p>
+</FocusLayout>

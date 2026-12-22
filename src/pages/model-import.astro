@@ -1,0 +1,27 @@
+---
+import FocusLayout from '../layouts/FocusLayout.astro'
+---
+
+<FocusLayout
+  title="Save MakerWorld, Printables and Thingiverse models | PrintBench"
+  description="Keep a copy of models from MakerWorld, Printables and Thingiverse on your own server, with creator, licence, tags and a link back to the source."
+  heading="Keep the models you find, with where they came from"
+  intro="Paste a model page link and PrintBench saves the files and their details to your own server."
+  screenshot={{ id: 'import', width: 1280, height: 1000, alt: 'The Upload page, with a drop zone for files above a form for importing a model link.' }}
+  guide={{ path: 'guide/imports', text: 'Read the importing guide' }}
+>
+  <h2>The problem</h2>
+  <p>A saved link stops being useful when the model is removed. A downloaded ZIP keeps the files but loses who made them, what the licence allows and where they came from.</p>
+
+  <h2>How PrintBench handles it</h2>
+  <ul>
+    <li>An import brings the title, creator, description, tags, licence, cover image, source link and STL, 3MF, OBJ and PLY files.</li>
+    <li>The browser clipper for Chrome, Edge and Firefox sends the page you are on to your server.</li>
+    <li>3MF files you already have can fill in their own title, designer, licence and cover image.</li>
+    <li>Importing the same link again does not make a second copy, and existing files are never overwritten.</li>
+  </ul>
+
+  <h2>Will it suit you?</h2>
+  <p>It suits you if you collect models from these sites and want them searchable alongside your own files.</p>
+  <p>Printables imports cover public, free models only. MakerWorld needs your own account cookie and Thingiverse your own App Token. MakerWorld and Printables imports use interfaces those sites do not document, so they can stop working if a site changes. Each import takes up to 20 files of 512 MiB each, and needs a writable library. The clipper is installed from a download on GitHub, not a browser store. See <a href="/compatibility/#model-sites">what works with what</a>.</p>
+</FocusLayout>
