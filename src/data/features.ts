@@ -8,7 +8,8 @@ type IconName = ComponentProps<typeof Icon>['name']
 export interface Feature {
   title: string
   body: string
-  // The docs page about this feature. The link text should say where it goes.
+  // The page about this feature: a docs path, or a path on this site starting
+  // with "/". The link text should say where it goes.
   link?: { path: string; text: string }
 }
 
@@ -117,7 +118,7 @@ export const featureGroups: FeatureGroup[] = [
       { title: 'Viewers, members and admins', body: 'Invite people with the role that fits, and manage users from one place.', link: { path: 'admin/users', text: 'Users and roles' } },
       { title: 'Password changes and recovery', body: 'Change your password from Account settings. Admins can create a single-use recovery link with no email setup.', link: { path: 'admin/password-recovery', text: 'Recovering an account' } },
       { title: 'Background activity panel', body: 'Follow scans, imports, uploads and thumbnail jobs from one panel while you work elsewhere.' },
-      { title: 'PrintBench Pocket', body: 'Free iPhone and Android apps to browse your library, manage the queue and filament stock and follow a print.' },
+      { title: 'PrintBench Pocket', body: 'Free iPhone and Android apps to browse your library, manage the queue and filament stock and follow a print.', link: { path: '/pocket/', text: 'About the Pocket app' } },
       { title: 'REST API and webhooks', body: 'Connect scripts and tools such as Home Assistant or n8n with scoped access tokens and signed webhooks.', link: { path: 'api/', text: 'Read the API guide' } },
       { title: 'Audit trail and diagnostics', body: 'Review audit events, logs and debug details when something needs investigating.' },
       { title: 'Library health checks', body: 'Surface missing, duplicated or unreadable files before they become a problem.', link: { path: 'admin/health', text: 'What the health checks find' } },

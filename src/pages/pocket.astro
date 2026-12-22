@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Icon from '../components/Icon.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import { appStore, appStoreId, pocketApk, pocketRepo } from '../data/pocket'
+
+const screens = [
+  { id: 'pocket-models', title: 'Models', alt: 'PrintBench Pocket showing a grid of models including a vase, a gear and a planter.' },
+  { id: 'pocket-model-details', title: 'Model details', alt: 'Helix vase with a preview, PLA print notes and an Add to queue button.' },
+  { id: 'pocket-queue', title: 'Print queue', alt: 'The queue showing a vase in progress and a high-priority request for four gears.' },
+  { id: 'pocket-filaments', title: 'Filaments', alt: 'Five colour-coded filaments with remaining weights, including 96 grams of Marigold PETG.' },
+]
+---
+
+<BaseLayout
+  title="PrintBench Pocket | 3D print library app for iPhone and Android"
+  description="A free iPhone and Android app for your own PrintBench server: search your models, manage the print queue, check filament stock and follow a print."
+>
+  <meta slot="head" name="apple-itunes-app" content={`app-id=${appStoreId}`} />
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader />
+
+  <main id="main">
+    <div class="hero-shell">
+      <div class="pocket-hero container">
+        <h1>PrintBench Pocket: <em>your print library on your phone.</em></h1>
+        <p>A free app for iPhone and Android. It connects to your own PrintBench server, so you need one of those first.</p>
+        <div class="pocket-actions">
+          <a class="app-store-badge" href={appStore} target="_blank" rel="noreferrer">
+            <img src="/badges/app-store-black.svg" width="144" height="48" alt="Download on the App Store" />
+          </a>
+          <a class="button button-light" href={pocketApk}><Icon name="download" size={17} /> Download for Android (APK)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pocket-body container">
+      <section>
+        <h2>What you can do with it</h2>
+        <ul>
+          <li>Search your models, browse creators and collections, and save favourites.</li>
+          <li>Add and update print queue requests.</li>
+          <li>Check filament stock, record spool measurements and log prints.</li>
+          <li>Import a model page from MakerWorld, Printables or Thingiverse into a writable library.</li>
+          <li>Send a compatible file to a <a href="/compatibility/#printers">supported printer</a>. It stays stopped unless you turn on <strong>Start after upload</strong>.</li>
+          <li>Follow a print with a Live Activity on iPhone or a notification on Android.</li>
+        </ul>
+        <p>Server administration, printer setup and user management stay in the web app.</p>
+      </section>
+
+      <ul class="pocket-screens" aria-label="PrintBench Pocket screenshots on Android">
+        {screens.map((screen) => (
+          <li>
+            <img src={`/screenshots/${screen.id}-thumb.webp`} width="400" height="866" alt={screen.alt} loading="lazy" decoding="async" />
+            <span>{screen.title}</span>
+          </li>
+        ))}
+      </ul>
+
+      <section>
+        <h2>What you need</h2>
+        <ul>
+          <li>iOS 17 or later, or Android 8.0 or later.</li>
+          <li>Your own <a href="/#get-started">PrintBench server</a>, reachable from your phone over HTTPS with a trusted certificate.</li>
+          <li>A personal API token from that server.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Connect your phone</h2>
+        <ol>
+          <li>On your computer, open <strong>Account settings</strong> in PrintBench and create a personal API token. Give it only the permissions you need.</li>
+          <li>In Pocket, enter your server’s HTTPS address and paste the token.</li>
+          <li>Tap <strong>Verify connection</strong>. You’ll see which parts of PrintBench you can use before you save.</li>
+        </ol>
+        <p>
+          If you only want to browse models, <code>model:read</code> is enough. The{' '}
+          <a href={`${pocketRepo}#connect-to-printbench`}>permissions guide</a> lists what each feature needs.
+        </p>
+      </section>
+
+      <section>
+        <h2>Install and update the Android app</h2>
+        <p>The Android app comes from GitHub, not an app store.</p>
+        <ol>
+          <li>On your phone, <a href={pocketApk}>download the APK</a>.</li>
+          <li>Open the file. If Android asks, allow your browser to install unknown apps, then install.</li>
+          <li>To update, download the newer APK from this page and open it. Pocket does not update itself from a store.</li>
+        </ol>
+        <p>Coming from version 1.0.0? Later versions install as a separate app, so connect again and then uninstall the old one.</p>
+        <p><a href={`${pocketRepo}/releases`}>All releases and checksums</a></p>
+      </section>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .pocket-hero { padding-block: clamp(8rem, 15vw, 11rem) clamp(3rem, 8vw, 5rem); }
+  .pocket-hero h1 { max-width: 16ch; margin-bottom: 1.25rem; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 650; letter-spacing: -.06em; line-height: 1.02; }
+  .pocket-hero p { max-width: 60ch; margin-bottom: 1.5rem; color: #c0cbd0; line-height: 1.65; }
+
+  .pocket-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 7vw, 4.5rem); padding-block: clamp(3rem, 8vw, 6rem); }
+  .pocket-body h2 { margin-bottom: 1rem; color: var(--ink); font-size: clamp(1.6rem, 3.6vw, 2.25rem); letter-spacing: -.04em; }
+  .pocket-body section { max-width: 46rem; color: var(--muted); line-height: 1.7; }
+  .pocket-body section p { margin-top: .9rem; }
+  .pocket-body section ul { padding-left: 1.2rem; list-style: disc; }
+  .pocket-body section ol { padding-left: 1.2rem; list-style: decimal; }
+  .pocket-body section li + li { margin-top: .5rem; }
+  .pocket-body section a { color: var(--accent-dark); font-weight: 650; text-decoration: underline; }
+
+  .pocket-screens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; text-align: center; }
+  .pocket-screens img { width: 100%; height: auto; margin-bottom: .75rem; border: 4px solid #26323b; border-radius: 22px; }
+  .pocket-screens span { color: var(--muted); font-size: .82rem; font-weight: 600; }
+
+  @media (max-width: 650px) { .pocket-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+</style>

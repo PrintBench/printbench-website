@@ -284,6 +284,8 @@
   .app-store-badge:hover { transform: translateY(-1px); }
   .app-store-badge img { display: block; width: auto; height: 48px; }
   .apk-link { color: var(--accent-dark); }
+  .pocket-more { margin-top: 1.25rem; text-align: center; font-size: .9rem; }
+  .pocket-more a { color: #69d3c6; text-decoration: underline; }
   .terminal { overflow: hidden; border: 1px solid #293842; border-radius: 15px; background: #101820; box-shadow: 0 32px 65px rgba(13, 35, 39, .22); color: #bcc9cc; }
   .terminal-bar { display: flex; height: 44px; align-items: center; gap: 6px; padding: 0 1rem; border-bottom: 1px solid rgba(255,255,255,.075); background: #141e26; }
   .terminal-bar > span { width: 7px; height: 7px; border-radius: 50%; background: #485861; }
