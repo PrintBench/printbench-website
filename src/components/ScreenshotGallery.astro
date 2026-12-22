@@ -13,12 +13,6 @@ interface Shot {
 
 const desktop: Shot[] = [
   {
-    id: 'library',
-    title: 'Every model, at a glance',
-    caption: 'Automatic thumbnails turn folders of cryptic filenames into a library you can actually browse.',
-    alt: 'The PrintBench model library: a grid of rendered thumbnails for vases, gridfinity bins, a chess pawn and more.',
-  },
-  {
     id: 'model-3d',
     title: 'Inspect in 3D',
     caption: 'Rotate and zoom any model in the browser, with creator, tags, licence and print history alongside.',
@@ -95,8 +89,8 @@ const P = { w: 400, h: 866, fw: 780, fh: 1688 }
 
 <div class="gallery">
   <ul class="desktop-grid" aria-label="Desktop screenshots">
-    {desktop.map((shot, i) => (
-      <li class:list={['card', i === 0 && 'featured']}>
+    {desktop.map((shot) => (
+      <li class="card">
         <button
           type="button"
           class="shot"
@@ -114,7 +108,7 @@ const P = { w: 400, h: 866, fw: 780, fh: 1688 }
             width={D.w}
             height={D.h}
             alt={shot.alt}
-            loading={i === 0 ? 'eager' : 'lazy'}
+            loading="lazy"
             decoding="async"
           />
           <span class="zoom" aria-hidden="true">
@@ -178,7 +172,6 @@ const P = { w: 400, h: 866, fw: 780, fh: 1688 }
 
   /* ---- desktop grid ---- */
   .desktop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.6rem; }
-  .card.featured { grid-column: 1 / -1; }
   .shot {
     position: relative; display: block; width: 100%; padding: 0; overflow: hidden; cursor: zoom-in;
     border: 1px solid rgba(185, 207, 214, .16); border-radius: 16px; background: #0c1218; color: inherit;
@@ -199,7 +192,6 @@ const P = { w: 400, h: 866, fw: 780, fh: 1688 }
   .meta { padding: 1.1rem .2rem 0; }
   .meta h3 { color: #f0f6f6; font-size: 1.15rem; font-weight: 650; letter-spacing: -.02em; }
   .meta p { max-width: 52ch; margin-top: .4rem; color: #8ea0a8; font-size: .92rem; line-height: 1.6; }
-  .featured .meta h3 { font-size: 1.35rem; }
 
   /* ---- phones ---- */
   .phone-head { text-align: center; }
@@ -223,7 +215,6 @@ const P = { w: 400, h: 866, fw: 780, fh: 1688 }
   @media (max-width: 650px) {
     .desktop-grid { grid-template-columns: 1fr; gap: 2rem; }
     .shot { border-radius: 12px; }
-    .featured .meta h3 { font-size: 1.15rem; }
   }
 
   /* ---- lightbox ---- */
