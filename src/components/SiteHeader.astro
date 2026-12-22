@@ -2,6 +2,7 @@
 import GitHubStars from './GitHubStars.astro'
 import Icon from './Icon.astro'
 import Logo from './Logo.astro'
+import { showGuidesLink } from '../lib/guides'
 
 const github = 'https://github.com/PrintBench/printbench'
 const githubApi = `https://api.github.com/repos${new URL(github).pathname}`
@@ -12,6 +13,8 @@ const path = Astro.url.pathname.replace(/\/$/, '')
 const isRoadmap = path === '/roadmap'
 const isFeatures = path === '/features'
 const isNews = path === '/news' || path.startsWith('/news/')
+const isGuides = path === '/guides' || path.startsWith('/guides/')
+const guides = await showGuidesLink()
 ---
 
 <header class="site-header" data-header>
@@ -29,6 +32,7 @@ const isNews = path === '/news' || path.startsWith('/news/')
       </a>
       <a href="/roadmap/" aria-current={isRoadmap ? 'page' : undefined}>Roadmap</a>
       <a href="/news/" aria-current={isNews ? 'page' : undefined}>News</a>
+      {guides && <a href="/guides/" aria-current={isGuides ? 'page' : undefined}>Guides</a>}
       <a href={docs}>Docs</a>
       <span class="nav-icons">
         <a class="nav-icon" href={discord} target="_blank" rel="noreferrer" aria-label="Discord" title="Discord">
@@ -58,6 +62,7 @@ const isNews = path === '/news' || path.startsWith('/news/')
     <a href="/#workflow">How it works</a>
     <a href="/roadmap/" aria-current={isRoadmap ? 'page' : undefined}>Roadmap</a>
     <a href="/news/" aria-current={isNews ? 'page' : undefined}>News</a>
+    {guides && <a href="/guides/" aria-current={isGuides ? 'page' : undefined}>Guides</a>}
     <a href={docs}>Documentation</a>
     <a href="/#get-started">Get started</a>
     <a href={discord} target="_blank" rel="noreferrer">
