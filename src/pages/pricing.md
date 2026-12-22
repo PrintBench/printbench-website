@@ -10,7 +10,7 @@ updated: 2026-12-22
 Nothing. There are no paid plans, trials or locked features.
 
 - **PrintBench**, the web app you run yourself, is free.
-- **PrintBench Pocket**, the iPhone and Android app, is free too. Get it from the [App Store](https://apps.apple.com/us/app/printbench-pocket/id6848558150) or as an [Android APK](https://github.com/PrintBench/printbench-pocket/releases/download/android-v1.1.0/PrintBench-Pocket.apk).
+- **PrintBench Pocket**, the iPhone and Android app, is free too. Get it from the [App Store](https://apps.apple.com/us/app/printbench-pocket/id6848558150) or as an [Android APK](/pocket/).
 
 ## What you supply
 

@@ -57,7 +57,7 @@ const demo = 'https://demo.printbench.app'
               <li class="feature-item">
                 <h3>{feature.title}</h3>
                 <p>{feature.body}</p>
-                {feature.link && <a href={`${docs}/${feature.link.path}`}>{feature.link.text}</a>}
+                {feature.link && <a href={feature.link.path.startsWith('/') ? feature.link.path : `${docs}/${feature.link.path}`}>{feature.link.text}</a>}
               </li>
             ))}
           </ul>

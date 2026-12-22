@@ -2,9 +2,10 @@
 title: PrintBench Pocket is here for iPhone and Android
 description: Search your library, update filament stock and follow a print from your phone with the new native apps for your PrintBench server.
 date: 2026-12-20
+updated: 2026-12-22
 ---
 
-PrintBench Pocket is now available for [iPhone on the App Store](https://apps.apple.com/us/app/printbench-pocket/id6848558150) and [Android as an APK](https://github.com/PrintBench/printbench-pocket/releases/download/android-v1.1.0/PrintBench-Pocket.apk). Both apps connect directly to your own PrintBench server.
+PrintBench Pocket is now available for [iPhone on the App Store](https://apps.apple.com/us/app/printbench-pocket/id6848558150) and [Android as an APK](/pocket/). Both apps connect directly to your own PrintBench server.
 
 <img class="narrow" src="/screenshots/pocket-models.webp" width="780" height="1688" alt="PrintBench Pocket showing a grid of models including a vase, a gear and a planter." loading="lazy" decoding="async" />
 
@@ -22,4 +23,4 @@ On your computer, open **Account settings** in PrintBench and create a personal 
 
 In Pocket, enter your server’s HTTPS address, paste the token and tap **Verify connection**. You’ll see which parts of PrintBench you can use before you save the connection.
 
-Pocket runs on iOS 17 or later and Android 8.0 or later. You can find the [source code and full permissions guide on GitHub](https://github.com/PrintBench/printbench-pocket#connect-to-printbench).
+[PrintBench Pocket](/pocket/) has the downloads and setup steps in one place. Pocket runs on iOS 17 or later and Android 8.0 or later. You can find the [source code and full permissions guide on GitHub](https://github.com/PrintBench/printbench-pocket#connect-to-printbench).
