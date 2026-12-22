@@ -312,9 +312,9 @@
   .faq-list details p { max-width: 650px; padding: 0 2.5rem 1.5rem 0; color: var(--muted); font-size: .88rem; line-height: 1.7; }
 
   footer { border-top: 1px solid #24313a; background: var(--navy); --ink: #edf4f4; color: #819199; }
-  .footer-main { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; padding-block: 4.5rem; }
+  .footer-main { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(2rem, 6vw, 5rem); padding-block: 4.5rem; }
   .footer-brand > p { margin-top: 1.1rem; font-size: .8rem; line-height: 1.65; }
-  .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2.5vw, 2rem); }
   .footer-links > div { display: grid; align-content: start; gap: .8rem; }
   .footer-links strong { margin-bottom: .2rem; color: #d4dfe1; font-size: .72rem; }
   .footer-links a { font-size: .7rem; transition: color .2s ease; }
@@ -409,7 +409,7 @@
     .terminal-status { flex-wrap: wrap; gap: .4rem; }
     .faq { padding-bottom: 6rem; }
     .footer-main { grid-template-columns: 1fr; gap: 3rem; padding-block: 3.5rem; }
-    .footer-links { gap: 1rem; }
+    .footer-links { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
     .footer-bottom { align-items: flex-start; flex-direction: column; justify-content: center; gap: .6rem; }
   }
 
