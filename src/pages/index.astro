@@ -7,6 +7,7 @@ import ProductPreview from '../components/ProductPreview.astro'
 import ScreenshotGallery from '../components/ScreenshotGallery.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import SiteHeader from '../components/SiteHeader.astro'
+import StayUpToDate from '../components/StayUpToDate.astro'
 
 const github = 'https://github.com/PrintBench/printbench'
 const githubApi = `https://api.github.com/repos${new URL(github).pathname}`
@@ -315,6 +316,7 @@ const structuredData = homepageData(
               </ol>
               <p><a href={`${docs}/getting-started/first-run`}>First run walkthrough</a></p>
               <p>Installing on a NAS or server? PrintBench only accepts connections from that machine at first. See <a href={`${docs}/deploy/reverse-proxy`}>remote access</a>.</p>
+              <p>Install not working? Ask on <a href="https://discord.gg/6xwqYj4Rh" target="_blank" rel="noreferrer">Discord</a>.</p>
             </div>
           </div>
         </div>
@@ -331,6 +333,8 @@ const structuredData = homepageData(
           <details><summary>Can I deploy it with Coolify?<Icon name="chevron-down" size={18} /></summary><p>Yes. The repository includes a production Docker Compose stack and a focused Coolify deployment guide covering domains, persistent storage and environment variables.</p></details>
         </div>
       </section>
+
+      <StayUpToDate />
     </main>
 
     <SiteFooter />
