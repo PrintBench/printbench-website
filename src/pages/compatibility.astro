@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import { compatibilityTables } from '../data/compatibility'
+
+const docs = 'https://docs.printbench.app'
+---
+
+<BaseLayout
+  title="PrintBench compatibility | Slicers, printers, model sites and files"
+  description="Which slicers, printers, model sites, file formats and storage PrintBench works with, including what it cannot do with Bambu Lab printers."
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader />
+
+  <main id="main">
+    <div class="hero-shell">
+      <div class="compat-hero container">
+        <h1>Does PrintBench work with <em>your printer?</em></h1>
+        <p>Slicers, printers, model sites, file formats and storage, with the limits.</p>
+        <nav aria-label="Compatibility categories">
+          {compatibilityTables.map((table) => <a href={`#${table.id}`}>{table.title}</a>)}
+        </nav>
+      </div>
+    </div>
+
+    <div class="compat-tables container">
+      {compatibilityTables.map((table) => (
+        <section aria-labelledby={`${table.id}-title`} id={table.id}>
+          <h2 id={`${table.id}-title`}>{table.title}</h2>
+          <p>{table.summary}</p>
+          <div class="compat-scroll" tabindex="0" role="region" aria-labelledby={`${table.id}-title`}>
+            <table>
+              <thead>
+                <tr>{table.columns.map((column) => <th scope="col">{column}</th>)}<th scope="col">Docs</th></tr>
+              </thead>
+              <tbody>
+                {table.rows.map(({ cells: [name, ...cells], docs: link }) => (
+                  <tr>
+                    <th scope="row">{name}</th>
+                    {cells.map((cell) => <td>{cell}</td>)}
+                    <td>{link && <a href={`${docs}/${link.path}`}>{link.text}</a>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {table.note && <p class="compat-note">{table.note}</p>}
+        </section>
+      ))}
+      <p>
+        See <a href="/features/">everything PrintBench does</a>, or <a href="/#get-started">install it</a>.
+      </p>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .compat-hero { padding-block: clamp(8rem, 15vw, 11rem) clamp(3rem, 8vw, 5rem); }
+  .compat-hero h1 { margin-bottom: 1.25rem; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 650; letter-spacing: -.06em; line-height: 1.02; }
+  .compat-hero p { color: #c0cbd0; line-height: 1.65; }
+  .compat-hero nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2.25rem; }
+  .compat-hero nav a { padding: .5rem .9rem; border: 1px solid rgba(255, 255, 255, .15); border-radius: 999px; color: #d9e3e5; font-size: .82rem; font-weight: 650; }
+  .compat-hero nav a:hover { border-color: rgba(255, 255, 255, .35); }
+
+  .compat-tables { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 7vw, 5rem); padding-block: clamp(3rem, 8vw, 6rem); }
+  .compat-tables section { scroll-margin-top: 2rem; }
+  .compat-tables h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); letter-spacing: -.04em; }
+  .compat-tables p { margin-top: .35rem; color: var(--muted); line-height: 1.65; }
+  .compat-tables a { color: var(--accent-dark); font-weight: 650; }
+  .compat-tables a:hover { text-decoration: underline; }
+  .compat-scroll { overflow-x: auto; margin-block: 1.25rem .75rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: .9rem; line-height: 1.5; text-align: left; }
+  th, td { padding: .85rem 1rem; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { border-top: 0; font-size: .78rem; }
+  tbody th { font-weight: 650; }
+  .compat-note { max-width: 75ch; font-size: .88rem; }
+</style>
