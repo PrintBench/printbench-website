@@ -4,7 +4,6 @@ description: The sum is simple. Getting the grams right, including failures and 
 author: PrintBench
 date: 2026-12-22
 updated: 2026-12-22
-draft: true
 ---
 
 Filament cost is the price of the roll, divided by the grams on it, multiplied by the grams you used.

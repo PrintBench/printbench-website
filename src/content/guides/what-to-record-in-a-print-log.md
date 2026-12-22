@@ -4,7 +4,6 @@ description: The few details worth writing down after a print, and why the failu
 author: PrintBench
 date: 2026-12-22
 updated: 2026-12-22
-draft: true
 ---
 
 Six months later you need another of the same bracket. You remember it came out well, but not how. A short log fixes that, as long as it is quick enough that you keep doing it.

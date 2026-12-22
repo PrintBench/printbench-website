@@ -4,7 +4,6 @@ description: How to share one collection of print files between computers withou
 author: PrintBench
 date: 2026-12-22
 updated: 2026-12-22
-draft: true
 ---
 
 A NAS gives every computer in the house the same files, so there is no “which laptop is it on?”. It needs a little care to stay that way.
