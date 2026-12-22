@@ -6,6 +6,8 @@ date: 2026-12-20
 
 PrintBench Pocket is now available for [iPhone on the App Store](https://apps.apple.com/us/app/printbench-pocket/id6848558150) and [Android as an APK](https://github.com/PrintBench/printbench-pocket/releases/download/android-v1.1.0/PrintBench-Pocket.apk). Both apps connect directly to your own PrintBench server.
 
+<img class="narrow" src="/screenshots/pocket-models.webp" width="780" height="1688" alt="PrintBench Pocket showing a grid of models including a vase, a gear and a planter." loading="lazy" decoding="async" />
+
 ## From the shelf to the print bed
 
 Say you need another one of those brackets you printed six months ago. Search your library on your phone, check the thumbnail to make sure you’ve got the right one and add it to the queue. While you’re at the filament shelf, you can check how much PETG you have left on each spool.

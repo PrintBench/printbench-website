@@ -8,10 +8,16 @@ import { newsPostData } from '../../lib/structured-data'
 
 export const getStaticPaths = (async () => {
   const posts = await getNewsPosts()
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }))
+  // Posts are newest first.
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+  }))
 }) satisfies GetStaticPaths
 
-const { post } = Astro.props
+const { post, newer, older } = Astro.props
+const isRelease = /^printbench-\d+-\d+-\d+$/.test(post.id)
+const pageTitle = post.data.title.includes('PrintBench') ? post.data.title : `${post.data.title} | PrintBench`
 const { Content } = await render(post)
 const structuredData = newsPostData(Astro.site!, {
   path: `/news/${post.id}/`,
@@ -22,12 +28,15 @@ const structuredData = newsPostData(Astro.site!, {
 })
 ---
 
-<NewsLayout title={`${post.data.title} | PrintBench`} description={post.data.description} type="article" structuredData={structuredData}>
+<NewsLayout title={pageTitle} description={post.data.description} type="article" structuredData={structuredData}>
   <meta slot="head" property="article:published_time" content={isoDate(post.data.date)} />
   {post.data.updated && <meta slot="head" property="article:modified_time" content={isoDate(post.data.updated)} />}
   <Fragment slot="hero">
     <p class="news-meta">
       <time datetime={isoDate(post.data.date)}>{formatNewsDate(post.data.date)}</time>
+      {post.data.updated && (
+        <Fragment> · Updated <time datetime={isoDate(post.data.updated)}>{formatNewsDate(post.data.updated)}</time></Fragment>
+      )}
       {post.data.draft && ' · Draft'}
     </p>
     <h1>{post.data.title}</h1>
@@ -37,6 +46,28 @@ const structuredData = newsPostData(Astro.site!, {
   <article class="news-article">
     <Content />
   </article>
+
+  {isRelease && (
+    <p class="news-upgrade">
+      Already running PrintBench? Follow the <a href="https://docs.printbench.app/deploy/upgrading">upgrade guide</a>.
+    </p>
+  )}
+
+  <aside class="news-about" aria-labelledby="about-printbench">
+    <h2 id="about-printbench">What is PrintBench?</h2>
+    <p>A free, self-hosted library for your 3D print files. Search and preview them, keep a print history and track filament.</p>
+    <div class="news-about-actions">
+      <a class="button button-dark" href="/#get-started">Get started <Icon name="arrow-right" size={17} /></a>
+      <a class="button news-demo" href="https://demo.printbench.app" target="_blank" rel="noreferrer">Try the live demo</a>
+    </div>
+  </aside>
+
+  {(newer || older) && (
+    <nav class="news-pager" aria-label="More news">
+      {older && <a href={`/news/${older.id}/`}><span>Older</span>{older.data.title}</a>}
+      {newer && <a class="news-newer" href={`/news/${newer.id}/`}><span>Newer</span>{newer.data.title}</a>}
+    </nav>
+  )}
 
   <a class="news-back" href="/news/"><Icon name="arrow-right" size={16} /> All news</a>
 </NewsLayout>
@@ -81,6 +112,55 @@ const structuredData = newsPostData(Astro.site!, {
     border-radius: 0 10px 10px 0;
     background: var(--surface-soft);
   }
+
+  .news-article :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .news-article :global(img.narrow) { width: 312px; }
+
+  .news-upgrade { max-width: 68ch; margin-top: 2rem; color: var(--muted); }
+  .news-upgrade a { color: var(--accent-dark); text-decoration: underline; }
+
+  .news-about {
+    max-width: 68ch;
+    margin-top: 3rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .news-about h2 { font-size: 1.35rem; letter-spacing: -.03em; }
+  .news-about p { margin-top: .6rem; color: var(--muted); line-height: 1.65; }
+  .news-about-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+  .news-about-actions .button { margin-top: 0; }
+  .news-demo { border-color: var(--line); }
+
+  .news-pager {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    max-width: 68ch;
+    margin-top: 1.5rem;
+  }
+
+  .news-pager a {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  .news-pager a:hover { border-color: #b9d8d4; }
+  .news-pager span { display: block; margin-bottom: .3rem; color: var(--faint); font: 650 .72rem/1.35 var(--mono); }
+  .news-pager .news-newer { text-align: right; }
 
   .news-back {
     display: inline-flex;
