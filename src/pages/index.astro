@@ -191,7 +191,7 @@ const structuredData = homepageData(
               <div class="bento-copy">
                 <span class="icon-chip"><Icon name="printer" size={19} /></span>
                 <h3>Carry the model to the finish line</h3>
-                <p>Hand files to Bambu Studio, Orca, PrusaSlicer, Cura or Lychee. Send jobs to OctoPrint, Moonraker and PrusaLink, then log the result.</p>
+                <p>Hand files to Bambu Studio, Creality Print, OrcaSlicer, Snapmaker Orca, PrusaSlicer, Cura or Lychee. Send jobs to OctoPrint, Moonraker and PrusaLink, then log the result.</p>
               </div>
             </article>
 
@@ -334,6 +334,7 @@ const structuredData = homepageData(
           <details><summary>What does it cost?<Icon name="chevron-down" size={18} /></summary><p>Nothing. PrintBench and the PrintBench Pocket app are free, and PrintBench is open source. You run it on your own hardware. <a href="/pricing/">See pricing</a>.</p></details>
           <details><summary>What file formats are supported?<Icon name="chevron-down" size={18} /></summary><p>PrintBench parses and previews STL, 3MF, OBJ and PLY files. It also understands sliced output and supporting files that belong with a model.</p></details>
           <details><summary>Can I use PrintBench on my phone without the app?<Icon name="chevron-down" size={18} /></summary><p>Yes. Open your PrintBench server’s address in your phone’s browser. The web interface adapts to smaller screens.</p></details>
+          <details><summary>Does it work with my printer?<Icon name="chevron-down" size={18} /></summary><p>PrintBench can send sliced files to printers running OctoPrint, Moonraker or PrusaLink. It can’t send to Bambu Lab printers: use Bambu Studio for that, with optional status monitoring (beta). <a href="/compatibility/">See what works with what</a>.</p></details>
           <details><summary>What does it need to run?<Icon name="chevron-down" size={18} /></summary><p>Docker with Compose, a few GB of free disk space and a folder for your print files. The release <code>compose.yaml</code> starts Postgres for you and generates its password, so there is no database to set up by hand. There is no Redis, Elasticsearch, message broker or 3D software to install.</p></details>
           <details><summary>Will it run on my NAS or mini PC?<Icon name="chevron-down" size={18} /></summary><p>The images are built for 64-bit x86 (amd64) and 64-bit ARM (arm64), so a desktop, mini PC or NAS needs one of those and Docker with Compose. The quick start only answers on the computer running it. To reach it from other devices, follow the <a href={`${docs}/deploy/reverse-proxy`}>reverse proxy guide</a>.</p></details>
           <details><summary>I’ve never self-hosted anything. Can I use this?<Icon name="chevron-down" size={18} /></summary><p>If you can install Docker and run one command in a terminal, you can try it on your own computer. <a href="#get-started">The install steps</a> are short and the <a href={`${docs}/getting-started/quick-start`}>quick start</a> covers adding your files. To look around first, open the <a href={demo} target="_blank" rel="noreferrer">live demo</a>.</p></details>
