@@ -272,7 +272,7 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
           <div class="install-copy">
             <div class="section-kicker"><span>06</span> Start your workspace</div>
             <h2>Bring your library<br /><em>to the bench.</em></h2>
-            <p>With Docker and Compose installed, <a href={composeDownload}>download <code>compose.yaml</code></a> into an empty folder and run the command in that folder. Then open PrintBench and create your admin account.</p>
+            <p>With Docker and Compose installed, <a href={composeDownload}>download <code>compose.yaml</code></a> into an empty folder. Already have a collection? Add the <code>.env</code> file shown here, then run the command in that folder.</p>
             <ul>
               <li><Icon name="check" size={15} /> No Redis or message broker</li>
               <li><Icon name="check" size={15} /> Clear backup and upgrade path</li>
@@ -291,9 +291,23 @@ const pocketApk = 'https://github.com/PrintBench/printbench-pocket/releases/down
           </div>
           <div class="terminal-wrap">
             <div class="terminal">
-              <div class="terminal-bar"><span></span><span></span><span></span><small>Quick start</small><button type="button" data-copy-button aria-label="Copy quick start command"><Icon name="code" size={15} /><span>Copy</span></button></div>
+              <div class="terminal-bar"><span></span><span></span><span></span><small>Quick start</small></div>
+              <p class="terminal-label"><span>1. Save as <code>.env</code> beside <code>compose.yaml</code>, using your folder’s path</span></p>
+              <pre><code>LIBRARY_PATH=/path/to/your/models</code></pre>
+              <p class="terminal-note">Starting fresh? Skip this file.</p>
+              <div class="terminal-label"><span>2. Start PrintBench</span><button type="button" data-copy-button aria-label="Copy quick start command"><Icon name="code" size={15} /><span>Copy</span></button></div>
               <pre data-copy-source><code><span class="prompt">$</span> docker compose up -d</code></pre>
-              <div class="terminal-status"><span>Open PrintBench after startup</span><a href="http://localhost:8080">localhost:8080 <Icon name="arrow-right" size={13} /></a></div>
+              <div class="terminal-status"><span>On the computer running Docker, open</span><a href="http://localhost:8080">localhost:8080 <Icon name="arrow-right" size={13} /></a></div>
+            </div>
+            <div class="next-steps">
+              <h3>Then, in PrintBench</h3>
+              <ol>
+                <li>Create your admin account.</li>
+                <li><strong>Existing collection:</strong> add a library, choose <b>Files I already have</b>, select <code>/libraries</code> and run the first scan. Your folder is mounted read-only.</li>
+                <li><strong>Starting fresh:</strong> add a library, choose <b>Somewhere to upload to</b>, then use the <b>Upload</b> page.</li>
+              </ol>
+              <p><a href={`${docs}/getting-started/first-run`}>First run walkthrough</a></p>
+              <p>Installing on a NAS or server? PrintBench only accepts connections from that machine at first. See <a href={`${docs}/deploy/reverse-proxy`}>remote access</a>.</p>
             </div>
           </div>
         </div>
