@@ -71,5 +71,10 @@ jobs:
           test "$(cache /favicon.svg)" = 'public, max-age=86400, must-revalidate'
           test "$(cache /)" = 'no-cache'
           test "$(cache /news/rss.xml)" = 'no-cache'
+
+          # The trailing-slash redirect must not send HTTPS visitors back to HTTP.
+          redirect=$(curl -sS -o /dev/null -D - http://localhost:8080/features | tr -d '\r')
+          grep -q '^HTTP/1.1 301' <<<"$redirect"
+          grep -qx 'Location: /features/' <<<"$redirect"
           trap - EXIT
           docker rm -f printbench-website-ci
