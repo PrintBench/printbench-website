@@ -1,0 +1,73 @@
+---
+// A page about one job PrintBench does: the problem, a screenshot, how it
+// works and where it stops. The docs cover how to use it.
+import BaseLayout from './BaseLayout.astro'
+import Icon from '../components/Icon.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+
+interface Props {
+  title: string
+  description: string
+  heading: string
+  intro: string
+  screenshot: { id: string; width: number; height: number; alt: string }
+  guide: { path: string; text: string }
+}
+
+const { title, description, heading, intro, screenshot, guide } = Astro.props
+const docs = 'https://docs.printbench.app'
+const demo = 'https://demo.printbench.app'
+---
+
+<BaseLayout title={title} description={description}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader />
+
+  <main id="main">
+    <div class="hero-shell">
+      <div class="focus-hero container">
+        <h1>{heading}</h1>
+        <p>{intro}</p>
+      </div>
+    </div>
+
+    <div class="focus-body container">
+      <img
+        src={`/screenshots/${screenshot.id}.webp`}
+        width={screenshot.width}
+        height={screenshot.height}
+        alt={screenshot.alt}
+        decoding="async"
+      />
+      <div class="focus-prose">
+        <slot />
+        <p><a href={`${docs}/${guide.path}`}>{guide.text}</a></p>
+      </div>
+      <div class="focus-actions">
+        <a class="button button-dark" href="/#get-started">Get started <Icon name="arrow-right" size={17} /></a>
+        <a class="button button-ghost-dark" href={demo} target="_blank" rel="noreferrer"><Icon name="play" size={16} /> Try the live demo</a>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .focus-hero { padding-block: clamp(8rem, 15vw, 11rem) clamp(3rem, 8vw, 5rem); }
+  .focus-hero h1 { max-width: 18ch; margin-bottom: 1.25rem; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 650; letter-spacing: -.06em; line-height: 1.02; }
+  .focus-hero p { max-width: 62ch; color: #c0cbd0; line-height: 1.65; }
+
+  .focus-body { padding-block: clamp(3rem, 8vw, 5rem) clamp(4rem, 8vw, 7rem); }
+  .focus-body > img { width: min(100%, 56rem); height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  .focus-prose { max-width: 46rem; color: var(--muted); line-height: 1.7; }
+  .focus-prose :global(h2) { margin: 2.75rem 0 1rem; color: var(--ink); font-size: clamp(1.6rem, 3.6vw, 2.25rem); letter-spacing: -.04em; line-height: 1.15; }
+  .focus-prose :global(p) { margin-top: .9rem; }
+  .focus-prose :global(ul) { padding-left: 1.2rem; list-style: disc; }
+  .focus-prose :global(li + li) { margin-top: .5rem; }
+  .focus-prose :global(a) { color: var(--accent-dark); font-weight: 650; text-decoration: underline; }
+  .focus-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
+  .focus-actions .button { margin-top: 0; }
+  .button-ghost-dark { border-color: var(--line); color: var(--ink); }
+</style>

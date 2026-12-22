@@ -39,6 +39,7 @@ const demo = 'https://demo.printbench.app'
             <div>
               <h2 id={`${group.id}-title`}>{group.title}</h2>
               <p>{group.summary}</p>
+              {group.page && <a class="feature-group-more" href={group.page.href}>{group.page.text}</a>}
             </div>
           </div>
           {group.screenshot && (
@@ -147,6 +148,15 @@ const demo = 'https://demo.printbench.app'
     margin-top: .35rem;
     color: var(--muted);
     line-height: 1.55;
+  }
+
+  .feature-group-more {
+    display: inline-block;
+    margin-top: .5rem;
+    color: var(--accent-dark);
+    font-size: .9rem;
+    font-weight: 650;
+    text-decoration: underline;
   }
 
   .feature-shot {
