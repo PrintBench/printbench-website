@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro'
+
+const github = 'https://github.com/PrintBench/printbench'
+const discord = 'https://discord.gg/6xwqYj4Rh'
+
+interface Props {
+  // Which feed suits the page it sits on.
+  feed?: string
+}
+
+const { feed = '/news/rss.xml' } = Astro.props
+---
+
+<section class="follow container" aria-labelledby="stay-up-to-date">
+  <h2 id="stay-up-to-date">Stay up to date</h2>
+  <ul>
+    <li>
+      <h3><a href={github} target="_blank" rel="noreferrer"><Icon name="github" size={18} /> Watch releases on GitHub</a></h3>
+      <p>Get told about new versions. On the repository, choose Watch, then Custom, then Releases.</p>
+    </li>
+    <li>
+      <h3><a href={discord} target="_blank" rel="noreferrer"><Icon name="discord" size={18} /> Join the Discord</a></h3>
+      <p>Get help with setup, talk about features and share what you’re printing.</p>
+    </li>
+    <li>
+      <h3><a href={feed}><Icon name="rss" size={18} /> Follow with RSS</a></h3>
+      <p>Add the feed to your reader. No account or email address needed.</p>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .follow { padding-block: clamp(3rem, 7vw, 5rem); }
+  .follow h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -.04em; }
+
+  .follow ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .follow li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .follow h3 { font-size: 1.05rem; }
+  .follow a { display: inline-flex; align-items: center; gap: .5rem; color: var(--accent-dark); }
+  .follow a:hover { text-decoration: underline; }
+  .follow p { margin-top: .55rem; color: var(--muted); font-size: .92rem; line-height: 1.65; }
+</style>
