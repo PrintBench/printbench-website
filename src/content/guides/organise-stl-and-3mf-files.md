@@ -4,7 +4,6 @@ description: A folder structure and naming habits that still make sense when you
 author: PrintBench
 date: 2026-12-22
 updated: 2026-12-22
-draft: true
 ---
 
 A download folder works for twenty files. At two thousand, `final_v2(1).stl` tells you nothing. A few habits, applied from now on, matter more than sorting everything at once.
