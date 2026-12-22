@@ -294,6 +294,8 @@
   .terminal-bar > span:nth-child(2) { background: #d9aa51; }
   .terminal-bar > span:nth-child(3) { background: #4caf7c; }
   .terminal-bar small { margin-left: 1rem; color: #61737c; font: .63rem var(--mono); }
+  .hero-eyebrow { margin-bottom: 1rem; color: #69d3c6; font: 650 .75rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .faq-list details p a { color: var(--accent-dark); font-weight: 650; text-decoration: underline; }
   .terminal-label { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 1.6rem 0; color: #81929a; font-size: .68rem; line-height: 1.6; }
   .terminal-label button { display: flex; flex: none; align-items: center; gap: .35rem; padding: .35rem .5rem; border: 0; border-radius: 5px; background: rgba(255,255,255,.05); color: #81929a; font-size: .61rem; cursor: pointer; }
   .terminal-note { padding: 0 1.6rem .9rem; border-bottom: 1px solid rgba(255,255,255,.07); color: #81929a; font-size: .66rem; }
