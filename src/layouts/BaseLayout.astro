@@ -51,6 +51,7 @@ const jsonLd = structuredData && JSON.stringify(structuredData).replace(/</g, '\
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="PrintBench News" href="/news/rss.xml" />
+    <slot name="head" />
     <title>{title}</title>
     {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <script is:inline defer src="https://analytics.printbench.app/script.js" data-website-id="1a121e2d-7a0d-4149-8605-8362c025073d" data-domains="printbench.app"></script>
