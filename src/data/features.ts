@@ -66,12 +66,13 @@ export const featureGroups: FeatureGroup[] = [
     screenshot: { id: 'history', alt: 'Print history with settings, filament, duration, star ratings and notes for each completed print.' },
     features: [
       { title: 'Open in your slicer', body: 'Hand files to Bambu Studio, Creality Print, OrcaSlicer, Snapmaker Orca, PrusaSlicer, Cura or Lychee in one click.', link: { path: 'guide/slicers-and-printers#open-in-your-slicer', text: 'Setting up your slicer' } },
+      { title: 'Printer catalogue', body: 'List printers you own and see their assigned requests and print history. A connection is optional.', link: { path: 'admin/printers', text: 'Managing printers' } },
       { title: 'Send to your printer', body: 'Dispatch sliced files to OctoPrint, Moonraker or PrusaLink printers.', link: { path: 'admin/printers', text: 'Connecting a printer' } },
       { title: 'Bambu print status (beta)', body: 'Follow a Bambu printer’s current job, progress and time remaining from the Dashboard, through Bambu Cloud. Monitoring only.', link: { path: 'admin/printers#bambu-cloud-status', text: 'Connecting Bambu Cloud' } },
       { title: 'Blink camera snapshots (beta)', body: 'Link a Blink camera to a monitored Bambu printer to see stills of a job, and keep them with its print history. Uses Blink’s unofficial API.', link: { path: 'admin/cameras', text: 'Setting up a Blink camera' } },
       { title: 'Detailed print history', body: 'Log printer, material, nozzle, temperatures, walls, infill, slicer profile, rating and notes. G-code can fill in the settings for you.', link: { path: 'guide/print-history', text: 'How print history works' } },
       { title: 'Success rate per model', body: 'See at a glance how often a model has printed well, and what worked.', link: { path: 'guide/print-history#success-rates', text: 'How success rates are worked out' } },
-      { title: 'A queue for the household', body: 'Paste a list of things people asked for, one per line. PrintBench links the ones it recognises and keeps the queue shared.', link: { path: 'guide/print-queue', text: 'Using the print queue' } },
+      { title: 'Shared print queue', body: 'Give each request a reference, remember who asked for it, assign a printer and track failures and reprints.', link: { path: 'guide/print-queue', text: 'Using the print queue' } },
     ],
   },
   {
