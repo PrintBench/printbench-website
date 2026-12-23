@@ -2,7 +2,7 @@
 layout: ../layouts/LegalLayout.astro
 title: Privacy policy
 description: What PrintBench, PrintBench Pocket and this website do with your data. In short, your library stays on your server and we don’t collect it.
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 PrintBench is self-hosted software. You run it on your own server, and your models, files, prints, filament records and accounts are stored there. We, PrintBench, do not run your instance, can’t see what’s on it and receive no data from it.
@@ -18,7 +18,7 @@ This policy covers:
 - PrintBench and Pocket contain no analytics, advertising, tracking or crash-reporting code.
 - Your data is stored on the server you run and on your own devices. It is never sent to us.
 - PrintBench only contacts other services that you set up yourself, plus an optional check for new releases on GitHub.
-- This website does not use cookies or analytics.
+- This website does not use cookies or advertising. It counts visits with [Umami](https://umami.is/), a privacy-focused analytics tool. See [Website analytics](#website-analytics).
 
 ## PrintBench (self-hosted)
 
@@ -86,11 +86,22 @@ Apple and Google may collect information about installs and crashes when you dow
 
 ## printbench.app
 
-This website is static. It does not use cookies, analytics or advertising.
+This website is static. It does not use cookies or advertising.
 
+- **Cloudflare.** Traffic to this website and to our analytics server passes through [Cloudflare](https://www.cloudflare.com/), which delivers and protects them. Cloudflare processes your IP address and request details to do this, and may do so outside your country. See [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/).
 - **Server logs.** Like most websites, the server hosting this site may record standard request logs, such as IP addresses, the pages requested and the browser used. We only use them to keep the site running and secure.
 - **GitHub star count.** The header asks GitHub’s public API for the project’s star count from your browser. Your browser sends this request without cookies or a referrer. GitHub can still see your IP address.
 - **Links.** Links to GitHub, the documentation and the live demo take you to other sites, which have their own practices.
+
+### Website analytics
+
+We use [Umami](https://umami.is/) to see how this website is used, such as which pages are read and where visitors come from. We host it ourselves at `analytics.printbench.app`. It applies only to this website, not to PrintBench or Pocket.
+
+- **What is collected.** The page’s address and title, the site that referred you, your browser, operating system, device type, screen size and language, and your approximate location (country, region and city).
+- **Your IP address.** Umami uses it to work out your location and to tell visits apart, by combining it with your browser details into a scrambled identifier that changes periodically. It does not store your IP address with the analytics.
+- **No cookies.** Umami does not set cookies or follow you across other websites.
+- **How long they are kept.** We keep these statistics until we delete them. There is no automatic expiry.
+- **Opting out.** Blocking `analytics.printbench.app` in your browser or content blocker stops the collection. The website works the same without it.
 
 ## Your rights
 
