@@ -95,7 +95,7 @@ export const featureGroups: FeatureGroup[] = [
     summary: 'Get models in from wherever they live, without retyping details.',
     icon: 'upload',
     features: [
-      { title: 'Import from model sites', body: 'Paste a MakerWorld, Printables or Thingiverse link, or drop in a 3MF and let its embedded details fill in the blanks.', link: { path: 'guide/imports', text: 'Importing from model sites' } },
+      { title: 'Import from model sites', body: 'Paste a MakerWorld or Thingiverse link, or drop in a 3MF and let its embedded details fill in the blanks.', link: { path: 'guide/imports', text: 'Importing from model sites' } },
       { title: 'Browser clipper', body: 'Send the model page you are viewing to a library you choose from Chrome, Edge or Firefox.', link: { path: 'guide/imports#use-the-browser-clipper', text: 'Installing the clipper' } },
       { title: 'One upload flow', body: 'Upload files and import links in the same place. Uploads are resumable and ZIPs are extracted for you.', link: { path: 'guide/uploading', text: 'Uploading files' } },
       { title: 'Lower-memory 3MF processing', body: 'Large 3MF files are processed with far less memory, so a modest server can cope with them.', link: { path: 'deploy/large-libraries', text: 'Large libraries and memory' } },

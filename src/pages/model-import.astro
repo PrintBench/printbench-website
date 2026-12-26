@@ -3,8 +3,8 @@ import FocusLayout from '../layouts/FocusLayout.astro'
 ---
 
 <FocusLayout
-  title="Save MakerWorld, Printables and Thingiverse models | PrintBench"
-  description="Keep a copy of models from MakerWorld, Printables and Thingiverse on your own server, with creator, licence, tags and a link back to the source."
+  title="Save MakerWorld and Thingiverse models | PrintBench"
+  description="Keep a copy of models from MakerWorld and Thingiverse on your own server, with creator, licence, tags and a link back to the source."
   heading="Keep the models you find, with where they came from"
   intro="Paste a model page link and PrintBench saves the files and their details to your own server."
   screenshot={{ id: 'import', width: 1280, height: 1000, alt: 'The Upload page, with a drop zone for files above a form for importing a model link.' }}
@@ -23,5 +23,5 @@ import FocusLayout from '../layouts/FocusLayout.astro'
 
   <h2>Will it suit you?</h2>
   <p>It suits you if you collect models from these sites and want them searchable alongside your own files.</p>
-  <p>Printables imports cover public, free models only. MakerWorld needs your own account cookie and Thingiverse your own App Token. MakerWorld and Printables imports use interfaces those sites do not document, so they can stop working if a site changes. Each import takes up to 20 files of 512 MiB each, and needs a writable library. The clipper is installed from a download on GitHub, not a browser store. See <a href="/compatibility/#model-sites">what works with what</a>.</p>
+  <p>MakerWorld needs your own account cookie and Thingiverse your own App Token. MakerWorld imports use interfaces the site does not document, so they can stop working if it changes. Printables only lets a web browser download files, so download those yourself and upload them. Each import takes up to 20 files of 512 MiB each, and needs a writable library. The clipper is installed from a download on GitHub, not a browser store. See <a href="/compatibility/#model-sites">what works with what</a>.</p>
 </FocusLayout>

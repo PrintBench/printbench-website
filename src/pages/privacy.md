@@ -2,7 +2,7 @@
 layout: ../layouts/LegalLayout.astro
 title: Privacy policy
 description: What PrintBench, PrintBench Pocket and this website do with your data. In short, your library stays on your server and we don’t collect it.
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 PrintBench is self-hosted software. You run it on your own server, and your models, files, prints, filament records and accounts are stored there. We, PrintBench, do not run your instance, can’t see what’s on it and receive no data from it.
@@ -43,7 +43,7 @@ Some information comes from your files themselves. For example, a 3MF file can i
 PrintBench works offline. It connects to outside services only in the cases below.
 
 - **Update checks.** The server asks GitHub’s public releases API for the latest PrintBench version. No information about your instance, library or users is sent, not even in the User-Agent header. GitHub can see the server’s IP address, as with any web request. An administrator can turn this off in the admin settings.
-- **Model site imports.** When you import a link from MakerWorld, Printables or Thingiverse, PrintBench requests that model page and its files from the site. For MakerWorld and Thingiverse, it also uses the account or app token that you save in Account settings. Your MakerWorld password and verification codes are sent to Bambu Lab to sign in, and then discarded. They are never stored.
+- **Model site imports.** When you import a link from MakerWorld or Thingiverse, PrintBench requests that model page and its files from the site, using the account or app token that you save in Account settings. PrintBench v0.17.0 and earlier also contact Printables if you try to import a Printables link. Your MakerWorld password and verification codes are sent to Bambu Lab to sign in, and then discarded. They are never stored.
 - **MakerWorld metadata.** When a newly indexed 3MF file contains a MakerWorld design identifier, PrintBench asks Bambu Lab’s public endpoints for that design’s tags, creator and licence. No account details are sent. Files without this identifier stay entirely local.
 - **Printers.** If you add printers, PrintBench sends files to them and reads their status. OctoPrint, Moonraker and PrusaLink printers are contacted at the address you provide. A connected Bambu Lab account is used through Bambu Lab’s cloud service.
 - **Blink cameras (beta).** An administrator can link a Blink account to take pictures of a printer. See [Camera pictures](#camera-pictures).
