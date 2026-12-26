@@ -52,10 +52,10 @@ export const compatibilityTables: CompatibilityTable[] = [
     columns: ['Site', 'Import by link', 'What you need'],
     rows: [
       { cells: ['MakerWorld', 'Yes', 'Your own account cookie'], docs: imports },
-      { cells: ['Printables', 'Yes, public free models', 'Nothing'], docs: imports },
+      { cells: ['Printables', 'No. Download in your browser, then upload.', 'Nothing'], docs: imports },
       { cells: ['Thingiverse', 'Yes', 'Your own App Token'], docs: imports },
     ],
-    note: 'MakerWorld and Printables imports rely on interfaces those sites do not document, so a change at their end can stop them working.',
+    note: 'Printables only lets a web browser download files, so PrintBench cannot import from it. MakerWorld imports rely on interfaces the site does not document, so a change at its end can stop them working.',
   },
   {
     id: 'file-formats',
