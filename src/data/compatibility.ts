@@ -52,10 +52,10 @@ export const compatibilityTables: CompatibilityTable[] = [
     columns: ['Site', 'Import by link', 'What you need'],
     rows: [
       { cells: ['MakerWorld', 'Yes', 'Your own account cookie'], docs: imports },
-      { cells: ['Printables', 'Yes, public free models', 'Nothing'], docs: imports },
+      { cells: ['Printables', 'No', 'Download in your browser, then upload the files'], docs: imports },
       { cells: ['Thingiverse', 'Yes', 'Your own App Token'], docs: imports },
     ],
-    note: 'MakerWorld and Printables imports rely on interfaces those sites do not document, so a change at their end can stop them working.',
+    note: 'MakerWorld imports rely on an undocumented interface that can change.',
   },
   {
     id: 'file-formats',
