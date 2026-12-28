@@ -1,0 +1,27 @@
+---
+import CompareLayout from '../../layouts/CompareLayout.astro'
+---
+
+<CompareLayout
+  title="PrintBench vs folders for STL files | PrintBench"
+  heading="PrintBench or just folders?"
+  description="When a folder of STL and 3MF files is enough, and what a library app adds once it is not."
+  checked={new Date('2026-12-22')}
+>
+  <h2>When folders are the better choice</h2>
+  <p>If you have a few hundred files, are the only person who prints, and can find things by name, keep your folders. There is nothing to install, run or back up apart from the files.</p>
+
+  <h2>Where folders run out</h2>
+  <ul>
+    <li>A file browser often shows an icon or a filename, not what the model looks like.</li>
+    <li>A model can sit in only one folder, so “tabletop” and “needs supports” cannot both be folders.</li>
+    <li>What you printed, with which settings and filament, lives somewhere else, if anywhere.</li>
+    <li>Other people need to know your folder logic to find anything.</li>
+  </ul>
+
+  <h2>What PrintBench adds</h2>
+  <p>It indexes the folders you already have, without moving or renaming files, and adds thumbnails, 3D previews, search, tags, collections, print history, filament tracking and a print queue. You can stop using it and your folders are as they were.</p>
+
+  <h2>What it costs you</h2>
+  <p>PrintBench is free, but you have to run it: a computer with Docker, updates and backups of its database. Tags, notes and history are kept there, not in your folders, apart from any <a href="https://docs.printbench.app/concepts/sidecars">sidecar files</a> it is allowed to write.</p>
+</CompareLayout>

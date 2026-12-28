@@ -1,5 +1,5 @@
 ---
-title: PrintBench v0.13.1
+title: "PrintBench v0.13.1: more reliable search filters"
 description: Reliable search filters after typos, consistent library previews and a refreshed filament catalogue.
 date: 2026-12-17
 ---

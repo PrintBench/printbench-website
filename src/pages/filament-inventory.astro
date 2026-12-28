@@ -1,0 +1,29 @@
+---
+import FocusLayout from '../layouts/FocusLayout.astro'
+---
+
+<FocusLayout
+  title="Self-hosted filament inventory and spool tracker | PrintBench"
+  description="Track what is left on every spool and what each print cost, next to your 3D model library. Self-hosted, with an offline filament catalogue."
+  heading="Know what’s left on every spool"
+  intro="A filament inventory that sits next to your models and print history, on your own server."
+  screenshot={{ id: 'filaments', width: 1920, height: 1200, alt: 'Filament inventory showing six spools with remaining weight, colour and a low stock warning.' }}
+  guide={{ path: 'guide/filaments', text: 'Read the filament guide' }}
+>
+  <h2>The problem</h2>
+  <p>You start a long print and the roll runs out three quarters of the way through. Or you buy another spool of a colour you already had two of. A shelf of part-used rolls is hard to judge by eye.</p>
+
+  <h2>How PrintBench handles it</h2>
+  <ul>
+    <li>Each roll is its own spool, with remaining grams, what it cost, where it is stored and notes.</li>
+    <li>Logging a print with its spools takes the grams off the stock, including for failed and partial prints.</li>
+    <li>The cost of a print is estimated from what each roll cost you.</li>
+    <li>A spool below its low-stock level is flagged. The level starts at 100 g and you can change it.</li>
+    <li>Weigh a spool to correct it. The correction is recorded in the stock history.</li>
+    <li>A built-in catalogue from the Open Filament Database fills in brand, colour and temperatures, with no internet connection needed.</li>
+  </ul>
+
+  <h2>Will it suit you?</h2>
+  <p>It suits you if you want stock, cost and print history in the same place as your files, and don’t mind entering the grams used when you log a print.</p>
+  <p>It may not if you expect the count to update by itself. There is no printer slot tracking or automatic consumption sync, no Spoolman connection, no CSV import or export and no shopping list. If any spool used has no price, the automatic cost is left unknown.</p>
+</FocusLayout>

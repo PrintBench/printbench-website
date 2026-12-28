@@ -10,6 +10,6 @@
     <path d="M16 116V12h46a39 39 0 0 1 0 78H16"/><path d="M28 110V24h34a27 27 0 0 1 0 54H28"/><path d="M40 104V36h22a15 15 0 0 1 0 30H40"/><path d="M52 98V48h10a3 3 0 0 1 0 6H52"/>
   </g>
   <text x="330" y="230" fill="#F4F7F7" font-family="system-ui, sans-serif" font-size="74" font-weight="700" letter-spacing="-3">Print<tspan fill="#27b9ac">Bench</tspan></text>
-  <text x="330" y="320" fill="#F4F7F7" font-family="system-ui, sans-serif" font-size="48" font-weight="600" letter-spacing="-2">Your 3D printing workspace.</text>
-  <text x="330" y="385" fill="#9FAEB6" font-family="system-ui, sans-serif" font-size="28">Organise. Find. Print. Self-hosted and open source.</text>
+  <text x="330" y="320" fill="#F4F7F7" font-family="system-ui, sans-serif" font-size="48" font-weight="600" letter-spacing="-2">Your 3D print library.</text>
+  <text x="330" y="385" fill="#9FAEB6" font-family="system-ui, sans-serif" font-size="28">Organise. Find. Print. Free, open source and self-hosted.</text>
 </svg>

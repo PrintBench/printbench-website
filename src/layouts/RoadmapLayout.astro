@@ -4,6 +4,7 @@ import { getRoadmapGroups } from '../data/roadmap'
 import FeedLink from '../components/FeedLink.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import SiteHeader from '../components/SiteHeader.astro'
+import StayUpToDate from '../components/StayUpToDate.astro'
 import BaseLayout from './BaseLayout.astro'
 
 interface Props {
@@ -60,6 +61,8 @@ const groups = await Promise.all((await getRoadmapGroups()).map(async ({ id, lab
         </section>
       ))}
     </div>
+
+    <StayUpToDate feed="/roadmap/rss.xml" />
   </main>
 
   <SiteFooter />
