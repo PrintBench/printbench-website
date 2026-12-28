@@ -5,7 +5,7 @@ export async function getNewsPosts() {
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id, 'en'))
 }
 
-// Dates are calendar days written in front matter, so format them in UTC: a local
+// Dates are UTC days or times written in front matter, so format them in UTC: a local
 // time zone would shift a post dated 16 December to the 15th for readers west of UTC.
 const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 

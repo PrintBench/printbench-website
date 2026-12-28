@@ -43,7 +43,7 @@ Guides live in `src/content/guides/`. One with `draft: true` shows in `npm run d
 
 - [ ] Add what shipped to [`src/content/roadmap/`](src/content/roadmap/).
 - [ ] Add or change features in [`src/data/features.ts`](src/data/features.ts).
-- [ ] Add a news post in [`src/content/news/`](src/content/news/), or decide the release doesn't need one.
+- [ ] Add a news post in [`src/content/news/`](src/content/news/), or decide the release doesn't need one. If another post has the same date, give both a UTC time, such as `date: 2026-12-28T17:12:58Z`, so the newest comes first.
 - [ ] Update the APK link if PrintBench Pocket has a new Android release.
 
 ## Production build
