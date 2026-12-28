@@ -1,7 +1,7 @@
 ---
 title: 'PrintBench v0.18.0 brings filament suggestions and Bambu print webhooks'
 description: Pick request materials from your stock, merge duplicate people and receive webhook notifications for Bambu prints.
-date: 2026-12-28
+date: 2026-12-28T10:06:21Z
 ---
 
 The print queue now suggests filament you have on hand. Pick a spool type to fill in the request's material and colour, or enter any material yourself. The requester picker suggests close spellings, and you can merge duplicate entries on the People page.

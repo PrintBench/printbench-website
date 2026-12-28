@@ -1,7 +1,7 @@
 ---
 title: 'PrintBench v0.19.0 fixes print logging over HTTP and adds Shopify order import'
 description: Log prints on local HTTP installs, import Shopify orders into your queue, and pick from existing names when logging prints or uploading models.
-date: 2026-12-28
+date: 2026-12-28T17:12:58Z
 ---
 
 You can log and edit prints again on local installs served over plain HTTP. If your browser blocks clipboard access, you can select and copy the full invitation link or webhook secret yourself.
