@@ -10,7 +10,7 @@ const demo = 'https://demo.printbench.app'
 ---
 
 <BaseLayout
-  title="PrintBench features"
+  title="PrintBench features | 3D print library, filament and print history"
   description="Everything PrintBench does for your 3D print library, from search and previews to filament, slicers, printers and backups."
 >
   <a class="skip-link" href="#main">Skip to content</a>
@@ -19,10 +19,11 @@ const demo = 'https://demo.printbench.app'
   <main id="main">
     <div class="hero-shell">
       <div class="features-hero container">
-        <h1>Every feature, <em>in one place.</em></h1>
+        <h1>3D print library features, <em>all in one place.</em></h1>
         <p>
           {featureCount} things PrintBench does for your print library today. Want the story of what is next?
-          See the <a href="/roadmap/">roadmap</a>.
+          See the <a href="/roadmap/">roadmap</a>, or check
+          <a href="/compatibility/">which printers and slicers work</a>.
         </p>
         <nav class="features-jump" aria-label="Feature categories">
           {featureGroups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
@@ -38,13 +39,26 @@ const demo = 'https://demo.printbench.app'
             <div>
               <h2 id={`${group.id}-title`}>{group.title}</h2>
               <p>{group.summary}</p>
+              {group.page && <a class="feature-group-more" href={group.page.href}>{group.page.text}</a>}
             </div>
           </div>
+          {group.screenshot && (
+            <img
+              class="feature-shot"
+              src={`/screenshots/${group.screenshot.id}-thumb.webp`}
+              width="960"
+              height="600"
+              alt={group.screenshot.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <ul class="feature-list">
             {group.features.map((feature) => (
               <li class="feature-item">
                 <h3>{feature.title}</h3>
                 <p>{feature.body}</p>
+                {feature.link && <a href={feature.link.path.startsWith('/') ? feature.link.path : `${docs}/${feature.link.path}`}>{feature.link.text}</a>}
               </li>
             ))}
           </ul>
@@ -135,6 +149,33 @@ const demo = 'https://demo.printbench.app'
     color: var(--muted);
     line-height: 1.55;
   }
+
+  .feature-group-more {
+    display: inline-block;
+    margin-top: .5rem;
+    color: var(--accent-dark);
+    font-size: .9rem;
+    font-weight: 650;
+    text-decoration: underline;
+  }
+
+  .feature-shot {
+    width: min(100%, 44rem);
+    height: auto;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .feature-item a {
+    display: inline-block;
+    margin-top: .75rem;
+    color: var(--accent-dark);
+    font-size: .88rem;
+    font-weight: 650;
+  }
+
+  .feature-item a:hover { text-decoration: underline; }
 
   .feature-list {
     display: grid;

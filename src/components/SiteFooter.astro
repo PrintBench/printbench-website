@@ -1,10 +1,12 @@
 ---
 import Icon from './Icon.astro'
 import Logo from './Logo.astro'
+import { showGuidesLink } from '../lib/guides'
 
 const github = 'https://github.com/PrintBench/printbench'
 const docs = 'https://docs.printbench.app'
 const demo = 'https://demo.printbench.app'
+const guides = await showGuidesLink()
 ---
 
 <footer>
@@ -14,15 +16,20 @@ const demo = 'https://demo.printbench.app'
       <div>
         <strong>Product</strong>
         <a href="/features/">All features</a>
+        <a href="/compatibility/">Compatibility</a>
+        <a href="/pocket/">Pocket app</a>
+        <a href="/pricing/">Pricing</a>
         <a href={demo} target="_blank" rel="noreferrer">Live demo</a>
         <a href="/#screenshots">Screenshots</a>
         <a href="/#workflow">How it works</a>
         <a href="/roadmap/">Roadmap</a>
         <a href="/news/">News</a>
+        {guides && <a href="/guides/">Guides</a>}
         <a href="/#get-started">Get started</a>
       </div>
       <div>
         <strong>Project</strong>
+        <a href="/about/">About</a>
         <a href={github} target="_blank" rel="noreferrer">GitHub</a>
         <a href={`${github}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer">Contributing</a>
         <a href={`${github}/blob/main/SECURITY.md`} target="_blank" rel="noreferrer">Security</a>
@@ -33,17 +40,22 @@ const demo = 'https://demo.printbench.app'
         <a href={docs}>Documentation</a>
         <a href={`${docs}/deploy/`}>Deployment</a>
         <a href={`${docs}/releases/#release-notes`}>Release notes</a>
+        <a href="/compare/folders/">PrintBench vs folders</a>
+        <a href="/compare/online-libraries/">vs saved collections</a>
+        <a href="/compare/manyfold/">vs Manyfold</a>
         <a href={`${github}/issues`} target="_blank" rel="noreferrer">Issues</a>
-        <a href={`${github}/blob/main/LICENSE`} target="_blank" rel="noreferrer">AGPL-3.0 license</a>
+        <a href={`${github}/blob/main/LICENSE`} target="_blank" rel="noreferrer">AGPL-3.0 licence</a>
       </div>
       <div>
         <strong>Social</strong>
+        <a href="https://discord.gg/6xwqYj4Rh" target="_blank" rel="noreferrer">Discord</a>
+        <a href="https://www.reddit.com/r/printbench" target="_blank" rel="noreferrer">Reddit</a>
         <a href="https://www.instagram.com/printbenchapp/" target="_blank" rel="noreferrer">Instagram</a>
         <a href="https://www.facebook.com/printbenchapp/" target="_blank" rel="noreferrer">Facebook</a>
         <a href="https://www.tiktok.com/@printbenchapp" target="_blank" rel="noreferrer">TikTok</a>
-        <a href="https://x.com/printbenchapp" target="_blank" rel="noreferrer">Twitter</a>
+        <a href="https://x.com/printbenchapp" target="_blank" rel="noreferrer">X</a>
       </div>
     </div>
   </div>
-  <div class="footer-bottom container"><p>© 2026 PrintBench. Open source under the GNU AGPL-3.0 License.</p><a href={github} target="_blank" rel="noreferrer"><Icon name="github" size={16} /> PrintBench on GitHub</a></div>
+  <div class="footer-bottom container"><p>© 2026 PrintBench. Open source under the GNU AGPL-3.0 licence.</p><a href={github} target="_blank" rel="noreferrer"><Icon name="github" size={16} /> PrintBench on GitHub</a></div>
 </footer>
