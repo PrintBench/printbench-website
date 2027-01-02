@@ -47,6 +47,6 @@ Make a folder called `Unsorted`. File new downloads properly, and move an old mo
 
 PrintBench indexes the folders you already have without moving or renaming anything, and adds thumbnails, search and tags, so a model can be found in more than one way.
 
-![Search results with filters for creator, tag and format beside a grid of matching models.](/screenshots/search.webp)
+![Search results with filters for type, creator and tag beside a grid of matching models.](/screenshots/search.webp)
 
 See [how PrintBench organises models](/features/#organise). Next: [keeping a library on a NAS](/guides/keep-a-3d-print-library-on-a-nas/).
