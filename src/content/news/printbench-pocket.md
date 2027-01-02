@@ -7,7 +7,7 @@ updated: 2026-12-22
 
 PrintBench Pocket is now available for [iPhone on the App Store](https://apps.apple.com/us/app/printbench-pocket/id6848558150) and [Android as an APK](/pocket/). Both apps connect directly to your own PrintBench server.
 
-<img class="narrow" src="/screenshots/pocket-models.webp" width="780" height="1688" alt="PrintBench Pocket showing a grid of models including a vase, a gear and a planter." loading="lazy" decoding="async" />
+<img class="narrow" src="/news/pocket-models.webp" width="780" height="1688" alt="PrintBench Pocket showing a grid of models including a vase, a gear and a planter." loading="lazy" decoding="async" />
 
 ## From the shelf to the print bed
 
