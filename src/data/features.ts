@@ -31,7 +31,7 @@ export const featureGroups: FeatureGroup[] = [
     title: 'Find and preview',
     summary: 'Turn folders of cryptic filenames into a library you can browse and search.',
     icon: 'search',
-    screenshot: { id: 'search', alt: 'Search results with filters for creator, tag and format beside a grid of matching models.' },
+    screenshot: { id: 'search', alt: 'Search results with filters for type, creator and tag beside a grid of matching models.' },
     features: [
       { title: 'Search that forgives typos', body: 'Filter by tag, creator, licence, format or “never printed”. Every search is a plain URL you can bookmark and share.', link: { path: 'guide/search', text: 'How search and filters work' } },
       { title: 'Automatic thumbnails', body: 'Thumbnails for STL, 3MF, OBJ and PLY, rendered by a pure TypeScript rasteriser with no native toolchain. Even a 6 GB STL renders.', link: { path: 'concepts/previews', text: 'How thumbnails are made' } },
